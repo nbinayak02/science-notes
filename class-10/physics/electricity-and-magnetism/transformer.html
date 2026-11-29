@@ -1,1 +1,595 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Transformer · Class 10 Electricity and Magnetism</title><link rel="stylesheet" href="../../../../assets/css/style.css"></head><body><header class="site-header"><a class="brand" href="../../../../index.html"><span class="brand-mark">S<span>+</span></span><span>Science Notes<small>CLASSROOM LIBRARY</small></span></a><nav><a href="../../../../index.html">Home</a><a href="../../../index.html">Class 10</a><a href="../../../../class-9/index.html">Class 9</a></nav></header><div class="breadcrumb"><a href="../../../../index.html">Home</a> / <a href="../../../index.html">Class 10</a> / <a href="../index.html">Physics</a> / <a href="index.html">Electricity and Magnetism</a> / Transformer</div><section class="page-intro"><p class="eyebrow"><span></span> CLASS 10 / PHYSICS</p><h1>Transformer<em>.</em></h1><p>Electricity and Magnetism · Textbook pp. 270–271</p></section><main class="subject-wrap"><div class="empty-state"><strong>Original note file is not uploaded yet.</strong><br>This page is the correct location for the supplied Transformer Slides HTML note. The source file still needs to be copied into this repository.</div><a class="back-link" href="index.html">← Back to Electricity and Magnetism</a></main><footer class="site-footer"><a class="footer-brand" href="../../../../index.html">Science Notes · Classroom Library</a><span>Class 10 Physics</span></footer></body></html>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Transformer Slides</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout concept: a 16:9 stage scaled to fit; one idea per slide; the animated transformer is the recurring figure.
+   Color: copper = primary coil, teal = secondary coil, amber = magnetic flux, slate = core/paper. */
+:root{
+  --bg:#E4E9F0; --slide:#FAFBFD; --panel:#EEF2F7; --fg:#142132; --muted:#52627A; --line:#C9D2DE;
+  --pri:#C24A14; --pri-d:#8F3408; --sec:#0E7C86; --sec-d:#0A5961; --flux:#B77F00; --lamp:#F2B400;
+  --core:#B4BECC; --core-edge:#7C8A9E; --shadow:rgba(20,33,50,.28);
+  --head:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A111A; --slide:#111C2A; --panel:#17263A; --fg:#E7EDF5; --muted:#9AAAC0; --line:#26384F;
+    --pri:#FF8147; --pri-d:#B5521F; --sec:#3CCAD5; --sec-d:#1E8D97; --flux:#F2BC3F; --lamp:#FFD54F;
+    --core:#3B4B61; --core-edge:#60748E; --shadow:rgba(0,0,0,.6); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A111A; --slide:#111C2A; --panel:#17263A; --fg:#E7EDF5; --muted:#9AAAC0; --line:#26384F;
+  --pri:#FF8147; --pri-d:#B5521F; --sec:#3CCAD5; --sec-d:#1E8D97; --flux:#F2BC3F; --lamp:#FFD54F;
+  --core:#3B4B61; --core-edge:#60748E; --shadow:rgba(0,0,0,.6); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--body);overflow:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit}
+#app{height:100%;display:flex;flex-direction:column;gap:10px;padding-block:10px}
+#viewport{position:relative;flex:1;min-height:0;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:var(--slide);
+  border-radius:14px;box-shadow:0 20px 50px -24px var(--shadow);overflow:hidden}
+
+/* slides */
+.slide{position:absolute;inset:0;padding:36px 60px 44px;display:flex;flex-direction:column;gap:14px;
+  opacity:0;visibility:hidden;transform:translateX(26px);transition:opacity .35s,transform .35s,visibility 0s .35s}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s}
+.slide.past{transform:translateX(-26px)}
+.eyebrow{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1,h2{font-family:var(--head);margin:0;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:40px;line-height:1.1;font-weight:600}
+h1{font-size:104px;line-height:1;font-weight:700;letter-spacing:-.03em}
+.sbody{flex:1;min-height:0;display:grid;gap:44px;align-items:start}
+.c2{grid-template-columns:1.05fr 1fr}
+.c2b{grid-template-columns:1fr 1fr}
+.c1{grid-template-columns:minmax(0,900px)}
+.c1 .bl.sm li{font-size:27px}
+.c1 .eq{font-size:68px;margin:18px 0}
+.c1 .bl ol{font-size:.92em}
+.txt{font-size:25px;line-height:1.52;margin:0 0 .7em}
+.txt.sm{font-size:21.5px;line-height:1.5}
+.pri{color:var(--pri);font-weight:600}
+.sec{color:var(--sec);font-weight:600}
+.key{color:var(--pri);font-weight:600}
+.blue{color:var(--sec);font-weight:600}
+.pg{position:absolute;right:28px;bottom:14px;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.muted{color:var(--muted)}
+sub{font-size:.7em;line-height:0}
+.tag{display:inline-block;font:600 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--pri);
+  border:1px solid var(--pri);border-radius:999px;padding:5px 10px;vertical-align:middle}
+
+/* title */
+.s-title .sbody{grid-template-columns:1fr 1fr;align-items:center}
+.toc{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:4px;max-width:440px}
+.toc button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;gap:12px;cursor:pointer;
+  padding:11px 2px;border-bottom:1px solid var(--line);font-size:22px;font-family:var(--head);font-weight:500}
+.toc button:hover{color:var(--pri)}
+.toc button:focus-visible,.dots button:focus-visible,.nbtn:focus-visible,.seg button:focus-visible,.chips button:focus-visible{outline:2px solid var(--sec);outline-offset:2px}
+.toc span{font:400 14px var(--mono);color:var(--muted);align-self:center}
+
+/* figures */
+.fig{width:100%}
+.tf{display:block;width:100%;height:auto;overflow:visible}
+.tf text{font-family:var(--body);font-size:15px;fill:var(--fg)}
+.tf .lab-m{fill:var(--muted)}
+.tf .big{font-family:var(--head);font-size:40px;font-style:italic;fill:var(--flux)}
+.tf .core{fill:var(--core);stroke:var(--core-edge);stroke-width:2}
+.tf .lam{fill:none;stroke:var(--core-edge);stroke-width:1;opacity:.55}
+.tf .coreGlow{fill:var(--flux);opacity:0}
+.tf .wire-p{fill:none;stroke:var(--pri);stroke-width:3}
+.tf .wire-s{fill:none;stroke:var(--sec);stroke-width:3}
+.tf .band-p{fill:var(--pri);stroke:var(--pri-d);stroke-width:1}
+.tf .band-s{fill:var(--sec);stroke:var(--sec-d);stroke-width:1}
+.tf .halo-p{fill:var(--pri)} .tf .halo-s{fill:var(--sec)}
+.tf .dot-p{fill:var(--slide);stroke:var(--pri);stroke-width:1.8}
+.tf .dot-s{fill:var(--slide);stroke:var(--sec);stroke-width:1.8}
+.tf .src{fill:var(--slide);stroke:var(--fg);stroke-width:2}
+.tf .sine{fill:none;stroke:var(--fg);stroke-width:2;stroke-linecap:round}
+.tf .lamp{fill:var(--slide);stroke:var(--fg);stroke-width:2}
+.tf .bulb{fill:var(--lamp);opacity:.1}
+.tf .fil{fill:none;stroke:var(--fg);stroke-width:2;stroke-linejoin:round}
+.tf .arrow{fill:var(--flux)}
+.tf .ldr{stroke:var(--muted);stroke-width:1.3;fill:none}
+.tf .lg0{stop-color:var(--lamp);stop-opacity:.9} .tf .lg1{stop-color:var(--lamp);stop-opacity:0}
+.tf g.gPri,.tf g.gFlux,.tf g.gSec{transition:opacity .4s}
+.tf[data-focus="1"] .gFlux,.tf[data-focus="1"] .gSec{opacity:.14}
+.tf[data-focus="2"] .gSec{opacity:.14}
+.sym{display:block;width:120px;height:auto}
+.sym path,.sym line{fill:none;stroke:var(--fg);stroke-width:2.2;stroke-linecap:round}
+.sym text{font:600 15px var(--body);fill:var(--fg)}
+.figcap{font-size:15px;color:var(--muted);margin:8px 0 0}
+
+/* bullet lists */
+.bl{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.bl li{position:relative;padding-left:28px;font-size:27px;line-height:1.35}
+.bl li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--pri)}
+.bl.sm{gap:14px}.bl.sm li{font-size:23px}.bl.xs{gap:11px}.bl.xs li{font-size:20.5px;line-height:1.38}
+i{font-family:"Times New Roman",Georgia,"STIX Two Text",serif;font-style:italic;font-size:1.1em}
+.bl ol{margin:8px 0 0;padding-left:1.4em;list-style:lower-roman;font-size:.9em}
+.bl ol li{padding-left:4px;margin-bottom:4px}.bl ol li::before{display:none}
+
+/* animation slide */
+.lab{display:grid;grid-template-columns:640px 1fr;gap:36px;align-items:start}
+.chips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.chips button,.seg button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 14px;font-weight:600;font-size:15px}
+.chips button[aria-pressed="true"],.seg button[aria-pressed="true"]{background:var(--fg);color:var(--slide);border-color:var(--fg)}
+.cap{margin:12px 0 0;min-height:84px;font-size:19.5px;line-height:1.42}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 8px;font:600 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.scope{display:block;width:100%;height:auto}
+.scope .gridl{stroke:var(--line);stroke-width:1}
+.scope .zero{stroke:var(--muted);stroke-width:1;opacity:.7}
+.scope polyline{fill:none;stroke-width:2.4;stroke-linejoin:round}
+.scope .tr-p{stroke:var(--pri)} .scope .tr-f{stroke:var(--flux);stroke-dasharray:6 4} .scope .tr-s{stroke:var(--sec)}
+.scope text{font:500 13px var(--mono);fill:var(--muted)}
+.rd{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-family:var(--mono);font-size:17px;font-variant-numeric:tabular-nums}
+.rd div{display:flex;justify-content:space-between;gap:8px}
+.rd .k{color:var(--muted)}
+.rd .p b{color:var(--pri);font-weight:500} .rd .s b{color:var(--sec);font-weight:500}
+.rd .full{grid-column:1/-1;border-top:1px solid var(--line);padding-top:6px;margin-top:2px}
+.ctl{display:grid;gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.row{display:flex;align-items:center;gap:12px;font-size:15px}
+.row input[type=range]{flex:1;min-width:0}
+input[type=range]{accent-color:var(--pri)}
+.vtype{font:600 15px var(--body);color:var(--sec)}
+
+/* formulas */
+.eq{display:flex;align-items:center;gap:22px;font:600 54px var(--head);margin:10px 0 6px;flex-wrap:wrap}
+.eq i{font-style:italic}
+.frac{display:inline-grid;text-align:center;line-height:1.15}
+.frac>span:first-child{border-bottom:3px solid var(--fg);padding:0 8px 2px}
+.frac>span:last-child{padding:2px 8px 0}
+.eq.small{font-size:44px}
+.calc{display:grid;gap:14px}
+.calc label{font-size:16px;font-weight:500}
+.out{font:600 48px var(--head);color:var(--sec)}
+.eqnum{font:500 20px var(--mono);font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:10px;margin-top:6px}
+.bar{height:30px;border-radius:6px;display:flex;align-items:center;padding:0 12px;font:500 15px var(--mono);color:#fff;white-space:nowrap}
+.bar.in{background:var(--pri-d)} .bar.out2{background:var(--sec-d)}
+.pts{margin:6px 0 0;padding-left:1.3em;font-size:25px;line-height:1.5}
+.pts li{margin-bottom:.35em}
+
+/* bar */
+#bar{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px}
+.nbtn{cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;height:40px;padding:0 14px;font-weight:600;font-size:14px}
+.nbtn:hover{border-color:var(--fg)}
+.nbtn:disabled{opacity:.4;cursor:default}
+.nbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nbtn .fillic{fill:currentColor;stroke:none}
+.dots{display:flex;gap:4px;align-items:center}
+.dots button{all:unset;box-sizing:border-box;width:34px;height:34px;display:grid;place-items:center;cursor:pointer;border-radius:8px}
+.dots button::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--line);transition:.2s}
+.dots button[aria-current="true"]::after{background:var(--pri);width:26px;border-radius:5px}
+.cnt{font:500 14px var(--mono);color:var(--muted);min-width:54px;text-align:center}
+.spacer{flex:0 0 12px}
+
+@media (prefers-reduced-motion: reduce){
+  .slide,.slide.active{transition:none}
+  .tf g{transition:none!important}
+}
+
+/* phone / narrow: slides become scrolling pages */
+@media (max-width:799px){
+  body{overflow:hidden}
+  #stage{inset:0;width:auto;height:auto;transform:none!important;border-radius:12px}
+  .slide{padding:18px 16px 28px;overflow-y:auto;gap:12px;transform:translateX(16px)}
+  .slide.past{transform:translateX(-16px)}
+  .sbody,.s-title .sbody,.lab,.c2,.c2b{display:flex;flex-direction:column;gap:20px;align-items:stretch}
+  .lab>*{min-width:0}
+  h1{font-size:58px} h2{font-size:28px}
+  .txt,.txt.sm,.pts{font-size:17px}
+  .bl li,.bl.sm li,.bl.xs li{font-size:18px}
+  .cap{font-size:16.5px;min-height:0}
+  .eq{font-size:38px;gap:12px} .eq.small{font-size:32px}
+  .out{font-size:38px}
+  .toc button{font-size:19px}
+  .tf text{font-size:19px} .tf .big{font-size:48px}
+  .rd{font-size:15px}
+  .pg{position:static;margin-top:4px}
+  .dots,.hide-m{display:none}
+  .nbtn{padding:0 12px}
+  .eqnum{font-size:16px}
+}
+</style>
+
+<div id="app">
+  <div id="viewport">
+    <div id="stage">
+
+      <!-- 1 Title -->
+      <section class="slide s-title" data-title="Transformer">
+        <div class="sbody">
+          <div>
+            <p class="eyebrow">Notes from textbook pp. 270–271</p>
+            <h1>Transformer</h1>
+            <ul class="toc" aria-label="Contents">
+              <li><button data-go="2">Principle of transformer <span>p. 270</span></button></li>
+              <li><button data-go="3">Construction of transformer <span>p. 270</span></button></li>
+              <li><button data-go="4">Working <span>pp. 270–271</span></button></li>
+              <li><button data-go="8">Types of transformer <span>p. 271</span></button></li>
+            </ul>
+          </div>
+          <div class="fig" data-tf='{"np":6,"ns":6}'></div>
+        </div>
+      </section>
+
+      <!-- 2 Principle -->
+      <section class="slide" data-title="Principle of transformer">
+        <p class="eyebrow">Transformer</p>
+        <h2>Principle of transformer</h2>
+        <div class="sbody c2">
+          <ul class="bl">
+            <li>The working principle of transformer is based on the mutual induction between the two coils inside.</li>
+            <li>When alternating current is passed in a coil, then emf is induced in its neighbouring coil; this phenomenon is called <span class="key">mutual induction</span>.</li>
+            <li>The coil in which alternating current is passed is called <span class="pri">primary coil</span>.</li>
+            <li>The coil from which emf is induced to connect up to the load is called <span class="sec">secondary coil</span>.</li>
+          </ul>
+          <div class="fig" data-tf='{"np":6,"ns":6,"labels":1}'></div>
+        </div>
+        <span class="pg">Textbook p. 270</span>
+      </section>
+
+      <!-- 3 Construction -->
+      <section class="slide" data-title="Construction of transformer">
+        <p class="eyebrow">Transformer</p>
+        <h2>Construction of transformer</h2>
+        <div class="sbody" style="grid-template-columns:1fr 520px">
+          <ul class="bl sm xs">
+            <li>Transformer consists of two coils: primary coil (P) and secondary coil (S) wound on laminated iron core (Fig. 11.23a).</li>
+            <li>Laminated iron core consists of a large number of thin rectangular iron strips, which are tightened together so as to form a single block.</li>
+            <li>All the strips are insulated from each other by shellac or varnish to avoid or minimize the loss of electric energy as heat energy due to <span class="key">eddy current</span>.</li>
+            <li>The alternating emf to be transformed is connected to primary coil (P).</li>
+            <li>Secondary coil (S) is connected to load to supply induced emf.</li>
+            <li>Schematic diagram, for a transformer is shown in Fig. 11.23 b.</li>
+          </ul>
+          <div>
+            <div class="fig" data-tf='{"np":6,"ns":6,"labels":2}'></div>
+            <div style="display:flex;gap:18px;align-items:center;margin-top:10px">
+              <svg class="sym" viewBox="0 0 140 130" role="img" aria-label="Transformer symbol: two coils separated by a core">
+                <text x="70" y="12" text-anchor="middle">core</text>
+                <line x1="70" y1="17" x2="70" y2="30"/>
+                <line x1="62" y1="32" x2="62" y2="118"/><line x1="78" y1="32" x2="78" y2="118"/>
+                <path d="M54 34 a14 14 0 0 0 0 20 a14 14 0 0 0 0 20 a14 14 0 0 0 0 20"/>
+                <path d="M86 34 a14 14 0 0 1 0 20 a14 14 0 0 1 0 20 a14 14 0 0 1 0 20"/>
+                <text x="30" y="82" text-anchor="middle">P</text><text x="114" y="82" text-anchor="middle">S</text>
+              </svg>
+              <p class="figcap" style="margin:0"><b>Fig. 11.23</b> Part (a) shows the transformer and part (b) shows its symbol.</p>
+            </div>
+          </div>
+        </div>
+        <span class="pg">Textbook p. 270</span>
+      </section>
+
+      <!-- 4 Working animation -->
+      <section class="slide" data-title="Working (animated)">
+        <p class="eyebrow">Transformer · Working</p>
+        <h2>Induced emf in the secondary coil</h2>
+        <div class="sbody lab">
+          <div>
+            <div class="fig" id="figWork"></div>
+            <div class="chips" role="group" aria-label="Walk through the working">
+              <button data-step="1" aria-pressed="false">1 · Primary current</button>
+              <button data-step="2" aria-pressed="false">2 · Magnetic flux</button>
+              <button data-step="3" aria-pressed="true">3 · Induced emf</button>
+            </div>
+            <p class="cap" id="cap">Thus, emf is induced in secondary coil. This process is called mutual induction.</p>
+          </div>
+          <div class="ctl">
+            
+            
+            <div class="card">
+              <div class="vtype" id="vtype" style="margin-bottom:8px"></div>
+              <div class="seg" role="group" aria-label="Number of turns">
+                <button data-np="8" data-ns="4" aria-pressed="false"><i>N</i><sub>p</sub> 8 : <i>N</i><sub>s</sub> 4</button>
+                <button data-np="6" data-ns="6" aria-pressed="false">6 : 6</button>
+                <button data-np="4" data-ns="8" aria-pressed="true"><i>N</i><sub>p</sub> 4 : <i>N</i><sub>s</sub> 8</button>
+              </div>
+              <div class="row" style="margin-top:12px"><label for="spd">Speed</label><input id="spd" type="range" min="0.25" max="2" step="0.25" value="1"><span id="spdv" style="font-family:var(--mono);min-width:3ch">1×</span></div>
+            </div>
+          </div>
+        </div>
+        <span class="pg">Textbook pp. 270–271</span>
+      </section>
+
+      <!-- 5 Working text -->
+      <section class="slide" data-title="Working">
+        <p class="eyebrow">Transformer</p>
+        <h2>Working</h2>
+        <div class="sbody c2b">
+          <ul class="bl sm">
+            <li>When alternating voltage is supplied to primary coil, alternating current flows through it.</li>
+            <li>It develops <span class="blue">alternating magnetic field</span> also called <span class="blue">dynamic magnetic field</span>.</li>
+            <li>This alternating magnetic field generates alternating magnetic flux which is linked to secondary coil.</li>
+            <li>Thus, emf is induced in secondary coil, and this process is called <span class="blue">mutual induction</span>.</li>
+          </ul>
+          <ul class="bl sm">
+            <li>At steady state applied, voltage supplied in primary coil is equal to emf induced in secondary coil.</li>
+            <li>Let <i>V</i><sub>p</sub> be applied voltage in primary coil and <i>V</i><sub>s</sub> be induced emf in secondary coil.</li>
+            <li>Let <i>N</i><sub>p</sub> and <i>N</i><sub>s</sub> be the number of turns in primary and secondary coils.</li>
+            <li>Voltage (or emf) of a transformer is directly proportional to the number of turns of coil, i.e. <span class="key">voltage ∝ number of turns in the coil of a transformer</span> (<i>V</i> ∝ <i>N</i>).</li>
+          </ul>
+        </div>
+        <span class="pg">Textbook p. 270</span>
+      </section>
+
+      <!-- 6 Ratio -->
+      <section class="slide" data-title="Transformer ratio">
+        <p class="eyebrow">Transformer · Working</p>
+        <h2>Transformer ratio</h2>
+        <div class="sbody c1">
+          <div>
+            <ul class="bl sm">
+              <li>The ratio of numbers of turnings in primary coil to those in secondary coil in a transformer (<i>N</i><sub>p</sub>:<i>N</i><sub>s</sub>) is called <span class="key">transformer ratio</span>.</li>
+              <li>Since <i>V</i> ∝ <i>N</i>, the relation between number of turns and voltage is given by:</li>
+            </ul>
+            <div class="eq"><span class="frac"><span><i>V</i><sub>p</sub></span><span><i>V</i><sub>s</sub></span></span><span>=</span><span class="frac"><span><i>N</i><sub>p</sub></span><span><i>N</i><sub>s</sub></span></span><span class="tag">Important</span></div>
+          </div>
+          
+        </div>
+        <span class="pg">Textbook pp. 270–271</span>
+      </section>
+
+      <!-- 7 Power -->
+      <section class="slide" data-title="Input power = output power">
+        <p class="eyebrow">Transformer · Working</p>
+        <h2>Input power = output power</h2>
+        <div class="sbody c1">
+          <div>
+            <ul class="bl sm">
+              <li>Let <i>I</i><sub>p</sub> and <i>I</i><sub>s</sub> be the current through primary and secondary coils.</li>
+              <li>If there is no loss of energy, input power is equal to output power.</li>
+            </ul>
+            <div class="eq"><span><i>I</i><sub>p</sub> <i>V</i><sub>p</sub> = <i>I</i><sub>s</sub> <i>V</i><sub>s</sub></span><span class="tag">Importance</span></div>
+            <ul class="bl sm">
+              <li>So, the principle of transformer is <span class="blue">mutual induction</span>, at which there is:
+                <ol><li>Input electric power is equal to output electric power.</li><li>Voltage is directly proportional to the number of turnings of coil.</li></ol></li>
+            </ul>
+          </div>
+          
+        </div>
+        <span class="pg">Textbook p. 271</span>
+      </section>
+
+      <!-- 8 Step down -->
+      <section class="slide" data-title="Step down transformer">
+        <p class="eyebrow">Types of transformer</p>
+        <h2>i. Step down transformer</h2>
+        <p class="txt sm muted" style="margin:0">There are two types of transformer. They are as follows.</p>
+        <div class="sbody c2">
+          <ul class="bl sm">
+            <li>The transformer which converts high AC voltage and low current into low AC voltage and high current is called <span class="key">step down transformer</span> (Fig. 11.24a).</li>
+            <li>In step down transformer, number of turns in secondary coil is less than that in primary coil.</li>
+            <li>Step down transformers are used in power distribution station and electric devices such as radio, TV, computer, battery charging, etc.</li>
+          </ul>
+          <div>
+            <div class="fig" data-tf='{"np":8,"ns":4,"labels":1}'></div>
+            <p class="figcap"><b>Fig. 11.24 (a)</b> In a step down transformer, <i>V</i><sub>p</sub> &gt; <i>V</i><sub>s</sub> and <i>N</i><sub>p</sub> &gt; <i>N</i><sub>s</sub>.</p>
+          </div>
+        </div>
+        <span class="pg">Textbook p. 271</span>
+      </section>
+
+      <!-- 9 Step up -->
+      <section class="slide" data-title="Step up transformer">
+        <p class="eyebrow">Types of transformer</p>
+        <h2>ii. Step up transformer</h2>
+        <div class="sbody c2">
+          <ul class="bl sm">
+            <li>The transformer which converts low AC voltage and high current into high AC voltage and low current is called <span class="blue">step-up transformer</span> (Fig. 11.24 b).</li>
+            <li>In step up transformer, number of turns in secondary coil is greater than that in primary coil.</li>
+            <li>Step up transformers are used in electric power station before transmission in order to save power loss.</li>
+          </ul>
+          <div>
+            <div class="fig" data-tf='{"np":4,"ns":8,"labels":1}'></div>
+            <p class="figcap"><b>Fig. 11.24 (b)</b> In a step up transformer, <i>V</i><sub>p</sub> &lt; <i>V</i><sub>s</sub> and <i>N</i><sub>p</sub> &lt; <i>N</i><sub>s</sub>.</p>
+          </div>
+        </div>
+        <span class="pg">Textbook p. 271</span>
+      </section>
+
+    </div>
+  </div>
+
+  <nav id="bar" aria-label="Slide controls">
+    <button class="nbtn" id="prev" aria-label="Previous slide"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg><span class="hide-m">Prev</span></button>
+    <div class="dots" id="dots"></div>
+    <span class="cnt" id="cnt">1 / 9</span>
+    <button class="nbtn" id="next" aria-label="Next slide"><span class="hide-m">Next</span><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+    <span class="spacer hide-m"></span>
+    <button class="nbtn" id="play" aria-pressed="true" aria-label="Pause animation"><svg viewBox="0 0 16 16" id="icPause"><path class="fillic" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><svg viewBox="0 0 16 16" id="icPlay" hidden><path class="fillic" d="M4 3l9 5-9 5z"/></svg><span class="hide-m" id="playTxt">Pause</span></button>
+    <button class="nbtn hide-m" id="fs" aria-label="Full screen"><svg viewBox="0 0 16 16"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg></button>
+  </nav>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  function $(s,r){return (r||document).querySelector(s);}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  function fmt(x){if(!isFinite(x))return '–';var a=Math.abs(x);var s=a>=100?x.toFixed(0):a>=10?x.toFixed(1):x.toFixed(2);return s.replace(/(\.\d*?[1-9])0+$/,'$1').replace(/\.0+$/,'');}
+  function sgn(x,d){var s=x.toFixed(d||0);if(s==='-0')s='0';return (x>0.0005&&s.charAt(0)!=='-'?'+':'')+s;}
+  function rectPt(x0,y0,x1,y1,u){var w=x1-x0,h=y1-y0,P=2*(w+h);var s=(((u%1)+1)%1)*P;
+    if(s<w)return{x:x0+s,y:y0,a:0};s-=w;if(s<h)return{x:x1,y:y0+s,a:90};s-=h;if(s<w)return{x:x1-s,y:y1,a:180};s-=w;return{x:x0,y:y1-s,a:270};}
+
+  /* ---------- Transformer figure ---------- */
+  var uid=0, instances=[];
+  function Transformer(host,o){
+    o=o||{};var np=o.np||6,ns=o.ns||6,lab=o.labels||0,flux=!!o.flux;
+    var id='tf'+(++uid);
+    var svg=el('svg',{viewBox:'0 0 640 400','class':'tf',role:'img','aria-label':'Animated transformer: alternating current in the primary coil sets up alternating flux in the iron core, which induces emf in the secondary coil that lights the load.'},host);
+    var defs=el('defs',{},svg);
+    var f=el('filter',{id:id+'b',x:'-40%',y:'-40%',width:'180%',height:'180%'},defs);el('feGaussianBlur',{stdDeviation:'9'},f);
+    var rg=el('radialGradient',{id:id+'g'},defs);el('stop',{offset:'0','class':'lg0'},rg);el('stop',{offset:'1','class':'lg1'},rg);
+
+    var gCore=el('g',{},svg);
+    var CORE='M150 60H490V340H150ZM220 120V280H420V120Z';
+    el('path',{d:CORE,'fill-rule':'evenodd','class':'core'},gCore);
+    for(var d=10;d<=60;d+=10)el('rect',{x:150+d,y:60+d,width:340-2*d,height:280-2*d,'class':'lam'},gCore);
+    var glow=el('path',{d:CORE,'fill-rule':'evenodd','class':'coreGlow'},gCore);
+
+    var gPri=el('g',{'class':'gPri'},svg);
+    var haloP=el('rect',{x:132,y:126,width:106,height:148,rx:14,'class':'halo-p',filter:'url(#'+id+'b)',opacity:0},gPri);
+    el('path',{d:'M60 132H185V268H60Z','class':'wire-p'},gPri);
+    var bP=el('g',{},gPri);
+    var dP=[];for(var i=0;i<14;i++)dP.push(el('circle',{r:4,'class':'dot-p'},gPri));
+    el('circle',{cx:60,cy:200,r:22,'class':'src'},gPri);
+    el('path',{d:'M47 200q6.5-14 13 0t13 0','class':'sine'},gPri);
+
+    var gFlux=el('g',{'class':'gFlux'},svg);
+    var ar=[];for(i=0;i<16;i++)ar.push(el('polygon',{points:'-8,-6 8,0 -8,6','class':'arrow',opacity:0},gFlux));
+
+    var gSec=el('g',{'class':'gSec'},svg);
+    var haloS=el('rect',{x:402,y:126,width:106,height:148,rx:14,'class':'halo-s',filter:'url(#'+id+'b)',opacity:0},gSec);
+    el('path',{d:'M455 132H580V268H455Z','class':'wire-s'},gSec);
+    var bS=el('g',{},gSec);
+    var dS=[];for(i=0;i<14;i++)dS.push(el('circle',{r:4,'class':'dot-s'},gSec));
+    var lampGlow=el('circle',{cx:580,cy:200,r:52,fill:'url(#'+id+'g)',opacity:0},gSec);
+    el('circle',{cx:580,cy:200,r:22,'class':'lamp'},gSec);
+    var bulb=el('circle',{cx:580,cy:200,r:21,'class':'bulb'},gSec);
+    el('path',{d:'M568 208l6-12 6 12 6-12 6 12','class':'fil'},gSec);
+
+    if(lab){
+      var g=el('g',{},svg),t;
+      t=el('text',{x:60,y:306,'text-anchor':'middle'},g);t.textContent='AC Source';
+      t=el('text',{x:580,y:306,'text-anchor':'middle'},g);t.textContent='Load';
+      t=el('text',{x:104,y:208,'text-anchor':'middle','class':'lab-m'},g);t.textContent='P';
+      t=el('text',{x:530,y:208,'text-anchor':'middle','class':'lab-m'},g);t.textContent='S';
+      if(lab>1){
+        t=el('text',{x:320,y:36,'text-anchor':'middle'},g);t.textContent='core';
+        el('path',{d:'M320 43V64M315 58l5 7 5-7','class':'ldr'},g);
+        t=el('text',{x:130,y:378,'text-anchor':'middle'},g);t.textContent='Primary coil';
+        el('path',{d:'M140 362L165 272M159 279l7-8 3 10','class':'ldr'},g);
+        t=el('text',{x:510,y:378,'text-anchor':'middle'},g);t.textContent='Secondary coil';
+        el('path',{d:'M500 362L475 272M474 281l1-10 8 6','class':'ldr'},g);
+      }
+    }
+    if(flux){
+      t=el('text',{x:320,y:208,'text-anchor':'middle','class':'big'},svg);t.textContent='Φ';
+      t=el('text',{x:320,y:232,'text-anchor':'middle','class':'lab-m'},svg);t.textContent='magnetic flux';
+    }
+
+    function bands(g,n,x,cls){
+      g.textContent='';var top=140,bot=260,sp=n>1?(bot-top)/(n-1):0,h=Math.min(10,Math.max(4,sp*.62));
+      for(var k=0;k<n;k++){var y=n>1?top+k*sp:200;el('rect',{x:x,y:y-h/2,width:92,height:h,rx:h/2,'class':cls},g);}
+    }
+    function build(){bands(bP,np,139,'band-p');bands(bS,ns,409,'band-s');}
+    build();
+
+    var uP=0,uS=0,fo=0;
+    var self={host:host,svg:svg,slide:host.closest('.slide'),active:false,
+      setTurns:function(a,b){np=a;ns=b;build();},
+      focus:function(n){svg.setAttribute('data-focus',n||'');},
+      update:function(phi,sdt){
+        var r=ns/np,s=Math.sin(phi),fl=-Math.cos(phi),Ip=s,Is=s/r,i,p;
+        uP+=Ip*.32*sdt;uS+=Is*.32*sdt;fo+=(fl>0?1:-1)*.16*sdt;
+        var oa=.35+.65*Math.abs(Ip),ob=.35+.65*Math.min(1,Math.abs(Is));
+        for(i=0;i<14;i++){p=rectPt(60,132,185,268,i/14+uP);dP[i].setAttribute('cx',p.x);dP[i].setAttribute('cy',p.y);dP[i].setAttribute('opacity',oa);
+          p=rectPt(455,132,580,268,i/14+uS);dS[i].setAttribute('cx',p.x);dS[i].setAttribute('cy',p.y);dS[i].setAttribute('opacity',ob);}
+        var fa=Math.pow(Math.abs(fl),.8);
+        for(i=0;i<16;i++){p=rectPt(185,90,455,310,i/16+fo);ar[i].setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+(p.a+(fl<0?180:0))+')');ar[i].setAttribute('opacity',fa);}
+        glow.setAttribute('opacity',.5*Math.abs(fl));
+        haloP.setAttribute('opacity',.1+.25*Math.abs(Ip));
+        var gS=Math.abs(s)*(.35+.65*Math.min(r,2)/2);
+        haloS.setAttribute('opacity',.08+.55*gS);
+        bS.setAttribute('opacity',.6+.4*gS);
+        var pw=s*s;
+        lampGlow.setAttribute('opacity',.1+.9*pw);bulb.setAttribute('opacity',.1+.9*pw);
+      }};
+    instances.push(self);return self;
+  }
+
+  /* ---------- Build figures ---------- */
+  $$('.fig[data-tf]').forEach(function(h){Transformer(h,JSON.parse(h.getAttribute('data-tf')));});
+  var tfWork=Transformer($('#figWork'),{np:4,ns:8,labels:1,flux:true});
+
+  /* ---------- Clock ---------- */
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var phi=.9,playing=!reduce,speed=1,last=performance.now(),OMEGA=2*Math.PI/2.6;
+  var cur={np:4,ns:8};
+  function frame(t){
+    var dt=Math.min(.05,(t-last)/1000);last=t;
+    if(playing)phi+=OMEGA*dt*speed;
+    var sdt=playing?dt*speed:0;
+    for(var i=0;i<instances.length;i++)if(instances[i].active)instances[i].update(phi,sdt);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  function setPlaying(p){
+    playing=p;var b=$('#play');b.setAttribute('aria-pressed',String(p));b.setAttribute('aria-label',p?'Pause animation':'Play animation');
+    $('#icPause').hidden=!p;$('#icPlay').hidden=p;$('#playTxt').textContent=p?'Pause':'Play';
+  }
+  setPlaying(playing);
+  $('#play').addEventListener('click',function(){setPlaying(!playing);});
+
+  /* ---------- Slide 4 controls ---------- */
+  var CAPS={1:'When alternating voltage is supplied to primary coil, alternating current flows through it.',
+    2:'It develops alternating magnetic field also called dynamic magnetic field. This alternating magnetic field generates alternating magnetic flux which is linked to secondary coil.',
+    3:'Thus, emf is induced in secondary coil. This process is called mutual induction.'};
+  $$('.chips button').forEach(function(b){b.addEventListener('click',function(){
+    var n=+b.getAttribute('data-step');
+    $$('.chips button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+    $('#cap').textContent=CAPS[n];tfWork.focus(n===3?'':n);});});
+  function typeText(){var np=cur.np,ns=cur.ns;
+    $('#vtype').innerHTML=(ns<np?'This is a step down transformer, so ':ns>np?'This is a step up transformer, so ':'This transformer has equal turns, so ')+'<i>V</i><sub>p</sub> : <i>V</i><sub>s</sub> = <i>N</i><sub>p</sub> : <i>N</i><sub>s</sub> = '+np+' : '+ns+'.';}
+  typeText();
+  $$('.seg button[data-np]').forEach(function(b){b.addEventListener('click',function(){
+    cur.np=+b.getAttribute('data-np');cur.ns=+b.getAttribute('data-ns');tfWork.setTurns(cur.np,cur.ns);
+    $$('.seg button[data-np]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});typeText();});});
+  $('#spd').addEventListener('input',function(e){speed=+e.target.value;$('#spdv').textContent=speed+'×';});
+
+  /* ---------- Navigation ---------- */
+  var slides=$$('.slide'),idx=0,dotsEl=$('#dots');
+  slides.forEach(function(s,i){var b=document.createElement('button');b.setAttribute('aria-label','Slide '+(i+1)+': '+s.getAttribute('data-title'));b.title=s.getAttribute('data-title');
+    b.addEventListener('click',function(){go(i);});dotsEl.appendChild(b);});
+  var dotBtns=$$('button',dotsEl);
+  function go(n,fromHash){
+    n=Math.max(0,Math.min(slides.length-1,n));idx=n;
+    slides.forEach(function(s,i){s.classList.toggle('active',i===n);s.classList.toggle('past',i<n);s.inert=(i!==n);s.setAttribute('aria-hidden',String(i!==n));if(i===n)s.scrollTop=0;});
+    instances.forEach(function(t){t.active=(t.slide===slides[n]);});
+    dotBtns.forEach(function(b,i){if(i===n)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+    $('#cnt').textContent=(n+1)+' / '+slides.length;
+    $('#prev').disabled=n===0;$('#next').disabled=n===slides.length-1;
+    if(!fromHash){try{if(location.hash!=='#slide-'+(n+1))location.hash='slide-'+(n+1);}catch(e){}}
+  }
+  function hashIdx(){var m=/^#slide-(\d+)$/.exec(location.hash);return m?(+m[1]-1):0;}
+  window.addEventListener('hashchange',function(){var n=hashIdx();if(n!==idx)go(n,true);});
+  $('#prev').addEventListener('click',function(){go(idx-1);});
+  $('#next').addEventListener('click',function(){go(idx+1);});
+  $$('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(+b.getAttribute('data-go')-1);});});
+  document.addEventListener('keydown',function(e){
+    var t=e.target,tag=t&&t.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&tag!=='BUTTON')){e.preventDefault();go(idx+1);}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(idx-1);}
+    else if(e.key==='Home'){go(0);}else if(e.key==='End'){go(slides.length-1);}
+    else if(e.key==='p'||e.key==='P'){setPlaying(!playing);}
+    else if(e.key==='f'||e.key==='F'){toggleFs();}
+  });
+  var tx=null,ty=null;
+  $('#viewport').addEventListener('touchstart',function(e){if(e.target.tagName==='INPUT'){tx=null;return;}tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+  $('#viewport').addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)go(idx+(dx<0?1:-1));},{passive:true});
+
+  /* ---------- Fit stage / fullscreen ---------- */
+  var mq=matchMedia('(max-width:799px)'),stage=$('#stage'),vp=$('#viewport');
+  function fit(){
+    if(mq.matches){stage.style.transform='';return;}
+    var r=vp.getBoundingClientRect(),s=Math.min(r.width/1280,r.height/720);
+    stage.style.transform='translate('+((r.width-1280*s)/2)+'px,'+((r.height-720*s)/2)+'px) scale('+s+')';
+  }
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(vp);
+  window.addEventListener('resize',fit);fit();
+  function toggleFs(){try{var p=document.fullscreenElement?document.exitFullscreen():$('#app').requestFullscreen();if(p&&p.catch)p.catch(function(){});}catch(e){}}
+  if(!document.fullscreenEnabled)$('#fs').hidden=true;else $('#fs').addEventListener('click',toggleFs);
+
+  go(hashIdx(),true);
+})();
+</script>
+
+</body></html>
