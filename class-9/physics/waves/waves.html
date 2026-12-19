@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Waves</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Interactive physics slide deck on waves: a wave as a periodic disturbance carrying energy but not matter, an animated compression and rarefaction diagram, a tree of the types of waves, mechanical waves with transverse and longitudinal waves, their terms, the wave equation v = f × λ and a comparison table, and a link to a pond simulation. Similar to a textbook chapter on wave motion.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6eaf0;--slide:#fbfcfd;--ink:#1c2430;--mut:#64707f;--warm:#e0622b;--warm2:#b4471a;--cool:#1f6fd1;--cool2:#174f96;--amber:#d99a12;--line:#d3d9e2;--soft:#eef2f7;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1319;--slide:#171d25;--ink:#e8edf3;--mut:#93a0b0;--warm:#ff8a57;--warm2:#ffb08a;--cool:#5aa2ff;--cool2:#9cc8ff;--amber:#f2b93b;--line:#2a3340;--soft:#1f2732;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1319;--slide:#171d25;--ink:#e8edf3;--mut:#93a0b0;--warm:#ff8a57;--warm2:#ffb08a;--cool:#5aa2ff;--cool2:#9cc8ff;--amber:#f2b93b;--line:#2a3340;--soft:#1f2732;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px));overflow:hidden}
+#vp{flex:1;position:relative;overflow:hidden;min-height:0}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:var(--slide);border-radius:18px;box-shadow:0 8px 40px rgba(20,30,50,.15);overflow:hidden}
+.slide{position:absolute;inset:0;padding:56px 72px;display:flex;flex-direction:column;gap:22px;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .4s,transform .4s,visibility .4s}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.past{transform:translateX(-40px)}
+.eye{font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--cool);font-weight:600}
+h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1}
+h1{font-size:96px}h2{font-size:48px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;flex:1;min-height:0}
+.row.wide{grid-template-columns:1.1fr .9fr}
+.pts{list-style:none;padding:0;display:grid;gap:20px;font-size:30px;line-height:1.4}
+.pts li{position:relative;padding-left:34px}
+.pts li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:14px;border-radius:50%;background:var(--cool)}
+.pts.sm{font-size:26px;gap:14px}
+.row .pts{font-size:27px}.row .pts.sm{font-size:24px}.card .pts.sm{font-size:23px}
+.k{color:var(--warm);font-weight:600}.k2{color:var(--cool);font-weight:600}
+.def{border-left:6px solid var(--warm);background:var(--soft);border-radius:10px;padding:22px 30px;font-size:34px;line-height:1.35;font-family:"Space Grotesk",sans-serif;font-weight:500}
+.fig{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px}
+.fig svg{width:100%;height:auto;display:block}
+.cap{font-size:18px;color:var(--mut);padding:6px 8px 2px;min-height:40px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;padding:6px 6px 2px}
+.steps button,.bar button{font:inherit;font-size:18px;border:1px solid var(--line);background:var(--slide);color:var(--ink);border-radius:999px;padding:8px 18px;cursor:pointer}
+.steps button[aria-pressed="true"]{background:var(--cool);border-color:var(--cool);color:#fff}
+.toc{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;font-size:24px}
+.toc a{color:var(--ink);text-decoration:none;display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.toc a:hover{color:var(--cool)}.toc b{font-family:"IBM Plex Mono",monospace;color:var(--warm);font-weight:500}
+.treewrap{overflow-x:auto}.treewrap svg{width:100%;height:auto;display:block}
+.ln path{fill:none;stroke:var(--line);stroke-width:2.5}
+.bx{fill:var(--soft);stroke-width:3}.b-r{stroke:var(--warm)}.b-c{stroke:var(--cool)}.b-a{stroke:var(--amber)}.b-l{fill:var(--slide);stroke:var(--line);stroke-width:2}
+svg text.t1{font-size:27px;font-weight:600;fill:var(--ink)}svg text.t2{font-size:21px;fill:var(--mut)}
+svg text.c{font-size:20px;font-weight:600;fill:var(--warm)}svg text.r{font-size:20px;font-weight:600;fill:var(--cool)}
+.sim{display:grid;gap:14px;justify-items:center;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:40px 28px;text-decoration:none;color:var(--ink)}
+.def.sm{font-size:26px;padding:18px 26px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}.dbox{border-left:6px solid var(--warm);background:var(--soft);border-radius:10px;padding:16px 22px;font-size:23px;line-height:1.35}.dbox .dt{display:block;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:25px;color:var(--warm);margin-bottom:4px}
+.sim:hover{border-color:var(--cool)}.sim svg{width:120px;height:120px}
+.sim b{font-family:"Space Grotesk",sans-serif;font-size:34px;color:var(--cool)}.sim span{font-size:22px;color:var(--mut)}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.8em;line-height:1.15}.frac>span:first-child{border-bottom:3px solid currentColor;padding:0 8px}
+.formula{font-family:"Space Grotesk",sans-serif;font-size:72px;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:6px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:24px 28px;display:grid;gap:14px;align-content:start}.card h3{font-family:"Space Grotesk",sans-serif;font-size:27px;line-height:1.25;color:var(--cool)}
+.tbl{border-collapse:collapse;width:100%;font-size:21px;line-height:1.4}.tbl td,.tbl th{border:1px solid var(--line);padding:11px 16px;text-align:left;vertical-align:top}.tbl th{background:var(--soft);font-family:"Space Grotesk",sans-serif;font-size:24px}.tbl td:first-child{width:44px;font-family:"IBM Plex Mono",monospace;color:var(--mut)}
+@media (max-width:799px){.tbl{font-size:13px}.tbl td,.tbl th{padding:6px}.formula{font-size:30px}.card h3{font-size:19px}}
+.chips span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:22px}
+.bar{display:flex;align-items:center;justify-content:center;gap:12px;height:56px;flex:none}
+.dots{display:flex;gap:7px;align-items:center}
+.dots i{width:9px;height:9px;border-radius:99px;background:var(--line);transition:width .25s,background .25s;cursor:pointer}
+.dots i.on{width:26px;background:var(--cool)}
+#cnt{font-family:"IBM Plex Mono",monospace;font-size:17px;color:var(--mut);min-width:48px;text-align:center}
+svg text{font-family:Inter,sans-serif;font-size:16px;fill:var(--mut)}
+svg [data-f]{transition:opacity .3s}
+svg[data-focus="1"] [data-f="2"],svg[data-focus="1"] [data-f="3"],svg[data-focus="2"] [data-f="1"],svg[data-focus="2"] [data-f="3"],svg[data-focus="3"] [data-f="1"],svg[data-focus="3"] [data-f="2"]{opacity:.2}
+@media (max-width:799px){
+ body{overflow:auto}#vp{overflow:visible}
+ #stage{position:relative;width:100%;height:auto;transform:none!important;border-radius:12px}
+ .slide{position:relative;display:none;padding:28px 20px 40px;opacity:1;visibility:visible;transform:none!important}
+ .slide.active{display:flex}
+ h1{font-size:38px}h2{font-size:28px}.pts{font-size:18px}.pts.sm{font-size:16px}.def{font-size:21px}.row .pts,.row .pts.sm,.card .pts.sm{font-size:16px}.toc{font-size:18px}.dgrid{grid-template-columns:1fr}.dbox{font-size:16px}.dbox .dt{font-size:18px}.def.sm{font-size:18px}
+ .row,.row.wide,.toc{grid-template-columns:1fr}.dots{display:none}.treewrap svg{min-width:760px}
+}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage">
+
+<section class="slide">
+ <div class="eye">Physics · Waves</div>
+ <h1><span class="k">Waves</span></h1>
+ <ul class="toc">
+  <li><a href="#slide-2"><b>02</b>Wave motion in a pond and a speaker</a></li>
+  <li><a href="#slide-3"><b>03</b>What actually travels</a></li>
+  <li><a href="#slide-4"><b>04</b>Definition of a wave</a></li>
+  <li><a href="#slide-5"><b>05</b>Energy, not matter</a></li>
+  <li><a href="#slide-6"><b>06</b>Types of waves</a></li>
+  <li><a href="#slide-7"><b>07</b>Mechanical waves</a></li>
+  <li><a href="#slide-8"><b>08</b>How a mechanical wave travels</a></li>
+  <li><a href="#slide-9"><b>09</b>Transverse waves</a></li>
+  <li><a href="#slide-13"><b>13</b>Longitudinal waves</a></li>
+  <li><a href="#slide-16"><b>16</b>Wave equation</a></li>
+  <li><a href="#slide-17"><b>17</b>Reasons for sound waves</a></li>
+  <li><a href="#slide-19"><b>19</b>Transverse and longitudinal waves compared</a></li>
+ </ul>
+</section>
+
+<section class="slide">
+ <div class="eye">Wave motion</div>
+ <h2>A splash in a pond, a song from a speaker</h2>
+ <div class="row">
+  <ul class="pts">
+   <li>When a stone is dropped in a still water in a pond, as soon as it touches the surface, we can see the circles begin to spread outward from the spot where the stone landed.</li>
+   <li>These smooth rings travel farther and farther, carrying the energy of that single splash across the pond.</li>
+   <li>When playing a song in a speaker, we can hear the song even from a farther distance without the actual movement of a speaker.</li>
+  </ul>
+  <a class="sim" href="https://science-notes-one.vercel.app/class-9/physics/waves/pond_simulation.html" target="_blank" rel="noopener noreferrer">
+   <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="6" fill="var(--ink)"/><circle cx="60" cy="60" r="20" fill="none" stroke="var(--cool)" stroke-width="3"/><circle cx="60" cy="60" r="36" fill="none" stroke="var(--cool)" stroke-width="3" opacity=".65"/><circle cx="60" cy="60" r="52" fill="none" stroke="var(--cool)" stroke-width="3" opacity=".35"/></svg>
+   <b>Interactive pond simulation</b>
+   <span>Explore how the rings spread across the pond. Opens in a new tab ↗</span>
+  </a>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="eye">Wave motion</div>
+ <h2>What actually travels?</h2>
+ <ul class="pts" style="margin-top:10px">
+  <li>In both example something interesting is happening.</li>
+  <li>A simple action or vibration is starting a movement of energy that travels outward from its source.</li>
+  <li>On both example neither <span class="k">water</span> travels nor <span class="k">speaker</span>, i.e., the medium doesn’t travel.</li>
+  <li>What actually travels are the <span class="k2">disturbance</span> passing through the medium (air or water).</li>
+ </ul>
+</section>
+
+<section class="slide">
+ <div class="eye">Definition</div>
+ <h2>What is a wave?</h2>
+ <ul class="pts" style="margin-top:6px">
+  <li>This travelling disturbance is called the <span class="k">wave</span>.</li>
+ </ul>
+ <div class="def"><span class="k">Wave</span> is the <span class="k2">periodic disturbance</span> in a medium that carries energy from one place to another.</div>
+ <div class="def sm">In other words, a <span class="k">wave</span> is a kind of repeated motion that travels through a medium by passing energy from one part to the next, without moving the material itself.</div>
+</section>
+
+<section class="slide">
+ <div class="eye">Key idea</div>
+ <h2>Waves transport energy, not matter</h2>
+ <div class="row">
+  <ul class="pts sm">
+   <li><span class="k">Waves transport energy</span> but do not transfer matter from one region to another.</li>
+   <li>When a stone is dropped in water, its kinetic energy displaces the water molecules around it.</li>
+   <li>Each molecule of water displaces the next molecule near it.</li>
+   <li>This process continues till all energy gets transferred.</li>
+   <li>So, waves transport energy but do not transfer matter from one region to another.</li>
+  </ul>
+  <div class="fig"><div data-fig="long"></div><div class="cap">Fig. 1: Particles crowd together in compressions and spread apart in rarefactions, while each particle only vibrates back and forth about its own place.</div></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="eye">Classification</div>
+ <h2>Types of waves</h2>
+ <div class="treewrap"><svg viewBox="0 0 1136 430" role="img" aria-label="Tree of the types of waves">
+  <g class="ln"><path d="M568 74 C568 112 310 112 310 150"/><path d="M568 74 C568 112 852 112 852 150"/><path d="M310 230 C310 265 155 265 155 300"/><path d="M310 230 C310 265 465 265 465 300"/></g>
+  <rect class="bx b-r" x="468" y="10" width="200" height="64" rx="14"/><text class="t1" x="568" y="51" text-anchor="middle">Wave</text>
+  <rect class="bx b-c" x="140" y="150" width="340" height="80" rx="14"/><text class="t1" x="310" y="188" text-anchor="middle">Mechanical waves</text><text class="t2" x="310" y="216" text-anchor="middle">Requires a medium</text>
+  <rect class="bx b-a" x="652" y="150" width="400" height="120" rx="14"/><text class="t1" x="852" y="188" text-anchor="middle">Electromagnetic waves</text><text class="t2" x="852" y="216" text-anchor="middle">Do not require a medium</text><text class="t2" x="852" y="248" text-anchor="middle">e.g. light waves, radio waves</text>
+  <rect class="bx b-l" x="5" y="300" width="300" height="90" rx="14"/><text class="t1" x="155" y="342" text-anchor="middle">Longitudinal waves</text><text class="t2" x="155" y="372" text-anchor="middle">e.g. sound waves</text>
+  <rect class="bx b-l" x="315" y="300" width="300" height="90" rx="14"/><text class="t1" x="465" y="342" text-anchor="middle">Transverse waves</text><text class="t2" x="465" y="372" text-anchor="middle">e.g. water waves</text>
+ </svg></div>
+</section>
+
+<section class="slide">
+ <div class="eye">Mechanical waves</div>
+ <h2>What is a mechanical wave?</h2>
+ <div class="def" style="margin-top:6px">The wave which requires a <span class="k">material medium</span> for its propagation is called a <span class="k2">mechanical wave</span>.</div>
+ <ul class="pts">
+  <li>It is a type of wave that moves by making the particles of a material vibrate.</li>
+  <li>For a mechanical wave to travel, it needs a medium, which can be air, water or a solid surface.</li>
+ </ul>
+</section>
+
+<section class="slide">
+ <div class="eye">Mechanical waves</div>
+ <h2>How a mechanical wave travels</h2>
+ <div class="row wide">
+  <div style="display:grid;gap:22px">
+   <ul class="pts sm">
+    <li>The wave begins when something disturbs one part of the medium.</li>
+    <li>That small movement causes nearby particles to shift slightly.</li>
+    <li>These particles then push on their neighbours, passing the disturbance forward.</li>
+   </ul>
+   <div><div class="eye" style="color:var(--warm);margin-bottom:8px">Examples</div>
+   <div class="chips"><span>Sound waves</span><span>Ripples on water</span><span>Seismic waves during an earthquake</span><span>Waves on a stretched rope or string</span><span>Ocean waves caused by wind</span></div></div>
+  </div>
+  <div class="fig"><div data-fig="chain" data-steps="1"></div></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="eye">Types of mechanical waves · 1</div>
+ <h2>Transverse waves</h2>
+ <div class="def sm" style="margin-top:6px">If the direction of the vibration of the particles of the medium is <span class="k">perpendicular</span> to the direction of the propagation of the wave, the wave is called a <span class="k2">transverse wave</span>.</div>
+ <ul class="pts sm">
+  <li>It is a wave where the particles of the medium move up and down while the wave itself moves forward.</li>
+  <li>For example, ripples on the water surface, light waves, a wave pattern set in a stretched string.</li>
+  <li>As a transverse wave passes through a medium, it creates repeating high and low points.</li>
+  <li>These are called <span class="k">crests</span> and <span class="k">troughs</span>.</li>
+ </ul>
+</section>
+
+<section class="slide">
+ <div class="eye">Transverse wave</div>
+ <h2>Terms used in a transverse wave</h2>
+ <div class="dgrid">
+  <div class="dbox"><span class="dt">(1) Crest</span>In a transverse wave, the position of the maximum upward displacement of a vibrating particle from the mean position is called a crest.</div>
+  <div class="dbox"><span class="dt">(2) Trough</span>In a transverse wave, the position of the maximum downward displacement of a vibrating particle from the mean position is called a trough.</div>
+  <div class="dbox"><span class="dt">(3) Amplitude</span>In a transverse wave, the maximum displacement of a vibrating particle from the mean position (either upward or downward) is called amplitude. It is measured in metres or centimetres.</div>
+  <div class="dbox"><span class="dt">(4) Wavelength</span>In a transverse wave, the distance between two consecutive crests or troughs is called wavelength. The wavelength is represented by Greek letter lambda (λ). Its SI unit is metre (m).</div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="eye">Transverse wave</div>
+ <h2>(5) Frequency</h2>
+ <div class="def sm" style="margin-top:6px">The number of waves produced per second is called <span class="k">frequency</span>.</div>
+ <ul class="pts sm">
+  <li>The frequency is represented by ‘ <i>f</i> ’. Its SI unit is hertz (Hz).</li>
+  <li>A wave with one complete cycle in one second has a frequency of 1 Hz.</li>
+  <li>The bigger units of hertz are:
+   <div class="chips" style="margin-top:10px"><span>1 kilohertz (kHz) = 10<sup>3</sup> Hertz (Hz)</span><span>1 Megahertz (MHz) = 10<sup>6</sup> Hertz (Hz)</span></div></li>
+  <li>If a wave has a frequency of 100 Hz, this means that 100 complete cycles are made in 1 second.</li>
+ </ul>
+</section>
+
+<section class="slide">
+ <div class="eye">Transverse wave</div>
+ <h2>(6) Time period</h2>
+ <div class="def sm" style="margin-top:6px">The amount of time required to complete one full cycle of the wave is called the <span class="k">time period</span>.</div>
+ <ul class="pts">
+  <li>It is represented by <i>T</i>. Its SI unit is seconds.</li>
+  <li>Mathematically,</li>
+ </ul>
+ <div class="formula"><i>T</i> = <span class="frac"><span>1</span><span><i>f</i></span></span></div>
+</section>
+
+<section class="slide">
+ <div class="eye">Types of mechanical waves · 2</div>
+ <h2>Longitudinal waves</h2>
+ <div class="def sm" style="margin-top:6px">If the direction of the vibration of a particle of the medium is <span class="k">parallel</span> to the direction of the wave propagation, the wave is called a <span class="k2">longitudinal wave</span>.</div>
+ <ul class="pts sm">
+  <li>For example, sound wave, a wave pattern set in a stretched spring, seismic waves that move through the ground during an earthquake.</li>
+  </ul>
+ <div class="def sm">A <span class="k2">longitudinal wave</span> is a wave in which the particles of the medium vibrate in the same direction as the wave travels.</div>
+ <ul class="pts sm">
+  <li>Instead of moving up and down the particles shift back and forth along the path of the wave.</li>
+ </ul>
+</section>
+
+<section class="slide">
+ <div class="eye">Longitudinal wave</div>
+ <h2>Compressions and rarefactions</h2>
+ <ul class="pts sm" style="margin-top:6px">
+  <li>As the wave moves through the material, it creates repeating regions where particles are close together (<span class="k">compressions</span>) and regions where particles are spread apart (<span class="k2">rarefactions</span>).</li>
+  <li>These areas move along the medium in a repeating pattern.</li>
+  <li>But, the particles themselves do not travel with the wave.</li>
+  <li>They only move a little in place and then return, passing the disturbances to the next set of particles.</li>
+ </ul>
+</section>
+
+<section class="slide">
+ <div class="eye">Longitudinal wave</div>
+ <h2>Terms used in a longitudinal wave</h2>
+ <div class="dgrid">
+  <div class="dbox"><span class="dt">1) Compressions</span>In a longitudinal wave, compressions are the regions where density, as well as pressure, is high.</div>
+  <div class="dbox"><span class="dt">2) Rarefactions</span>In a longitudinal wave, rarefactions are the regions of low pressure where particles are spread apart.</div>
+  <div class="dbox"><span class="dt">3) Amplitude</span>Amplitude is the maximum distance the particles in a wave vibrate from their mean position.</div>
+  <div class="dbox"><span class="dt">4) Wavelength</span>The distance between two consecutive compressions (C) or two consecutive rarefactions (R) is called the wavelength.</div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="eye">Wave equation</div>
+ <h2>Frequency, wavelength and velocity</h2>
+ <ul class="pts" style="margin-top:6px">
+  <li>The speed of propagation equals the product of wavelength (λ) and frequency (<i>f</i>).</li>
+  <li>Mathematically, wave velocity (<i>v</i>) = frequency (<i>f</i>) × wavelength (λ).</li>
+ </ul>
+ <div class="formula"><i>v</i> = <i>f</i> × λ</div>
+</section>
+
+<section class="slide">
+ <div class="eye">Reasons</div>
+ <h2>Sound waves</h2>
+ <div class="row" style="align-items:start;margin-top:6px">
+  <div class="card"><h3>A sound wave is a mechanical wave.</h3>
+   <ul class="pts sm">
+    <li>The sound wave carries energy by sharing of the vibration of molecules or particles in a medium like air, water, steel, etc.</li>
+    <li>Sound needs a material medium for its propagation.</li>
+    <li>It cannot travel through a vacuum.</li>
+    <li>So sound wave is a mechanical wave.</li>
+   </ul></div>
+  <div class="card"><h3>The sound waves which we listen are longitudinal waves.</h3>
+   <ul class="pts sm">
+    <li>Vibrations in air consist of areas of high pressure called compressions and areas of low pressure called rarefactions.</li>
+    <li>So, the sound waves which we listen are longitudinal waves.</li>
+   </ul></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="eye">Reasons</div>
+ <h2>Sound waves of all frequencies propagate with the same speed through a medium</h2>
+ <ul class="pts" style="margin-top:6px">
+  <li>When the frequency of a wave increases, its wavelength decreases, and vice versa.</li>
+  <li>The product <i>v</i> = <i>f</i> × λ remains the same.</li>
+  <li>So sound waves of all frequencies propagate with the same speed through a medium.</li>
+ </ul>
+</section>
+
+<section class="slide">
+ <div class="eye">Comparison</div>
+ <h2 style="font-size:40px">Differences between transverse wave and longitudinal wave</h2>
+ <div style="overflow-x:auto;margin-top:6px"><table class="tbl">
+  <tr><th>#</th><th class="k2">Transverse waves</th><th class="k">Longitudinal waves</th></tr>
+  <tr><td>1</td><td>The direction of the vibration of the particle of the medium is perpendicular to the direction of the wave propagation.</td><td>The direction of the vibration of the particle of the medium is parallel to the direction of the wave propagation.</td></tr>
+  <tr><td>2</td><td>These waves can be generated in solids and liquids.</td><td>These waves can be generated in solids, liquids, and gases.</td></tr>
+  <tr><td>3</td><td>A complete transverse wave consists of a crest and a trough.</td><td>A complete longitudinal wave consists of compression and rarefaction.</td></tr>
+  <tr><td>4</td><td>It travels at high speed.</td><td>It travels at low speed.</td></tr>
+  <tr><td>5</td><td>It can travel through a vacuum.</td><td>It cannot travel through a vacuum.</td></tr>
+ </table></div>
+</section>
+
+</div></div>
+
+<div class="bar">
+ <button id="prev" aria-label="Previous slide">‹ Prev</button>
+ <div class="dots" id="dots"></div>
+ <span id="cnt">1 / 8</span>
+ <button id="next" aria-label="Next slide">Next ›</button>
+ <button id="pp">Pause</button>
+ <button id="fs">Full screen</button>
+</div>
+
+<script>
+(function(){
+var NS="http://www.w3.org/2000/svg",slides=[].slice.call(document.querySelectorAll(".slide")),cur=0,paused=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var stage=document.getElementById("stage"),vp=document.getElementById("vp"),dots=document.getElementById("dots"),cnt=document.getElementById("cnt"),pp=document.getElementById("pp");
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function fit(){if(innerWidth<800){stage.style.transform="";return}var w=vp.clientWidth,h=vp.clientHeight,s=Math.min(w/1280,h/720);stage.style.transform="translate("+((w-1280*s)/2)+"px,"+((h-720*s)/2)+"px) scale("+s+")"}
+new ResizeObserver(fit).observe(vp);fit();
+slides.forEach(function(_,i){var d=document.createElement("i");d.onclick=function(){go(i)};dots.appendChild(d)});
+function go(n){n=Math.max(0,Math.min(slides.length-1,n));cur=n;
+ slides.forEach(function(s,i){s.classList.toggle("active",i===n);s.classList.toggle("past",i<n);s.inert=i!==n;s.setAttribute("aria-hidden",i!==n)});
+ [].forEach.call(dots.children,function(d,i){d.classList.toggle("on",i===n)});
+ cnt.textContent=(n+1)+" / "+slides.length;
+ if(location.hash!=="#slide-"+(n+1))history.replaceState(null,"","#slide-"+(n+1));
+ draw()}
+function fromHash(){var m=/^#slide-(\d+)$/.exec(location.hash);go(m?+m[1]-1:0)}
+addEventListener("hashchange",fromHash);
+
+var figs=[];
+function Figure(host,o){
+ var svg=el("svg",{viewBox:"0 0 600 260",role:"img"},host),upd;
+ if(o.type==="long"){
+  var R=5,C=64,lx=44,ld=8,ly=76,lg=24,mk=40,lam=128,k=2*Math.PI/lam,w=3.77,v=w/k,rows=[],cs=[],rs=[];
+  for(var r=0;r<R;r++){rows[r]=[];for(var i=0;i<C;i++){var hot=r===2&&i===mk;rows[r].push(el("circle",{cx:lx+i*ld,cy:ly+r*lg,r:hot?4.4:2.8,fill:hot?"var(--warm)":"var(--cool)"},svg))}}
+  for(var m=0;m<5;m++){var c=el("text",{y:54,"text-anchor":"middle",class:"c"},svg),q=el("text",{y:54,"text-anchor":"middle",class:"r"},svg);c.textContent="C";q.textContent="R";cs.push(c);rs.push(q)}
+  svg.setAttribute("viewBox","0 0 600 292");var lt=["C = Compression (particles close together)","R = Rarefaction (particles far apart)","The orange particle only vibrates back and forth.","Direction of wave  →"];
+  lt.forEach(function(s,i){var e=el("text",{x:44,y:204+i*22},svg);e.textContent=s});
+  var pos=function(e,x,F){e.setAttribute("x",lx+x);e.setAttribute("visibility",x<C*ld&&x<F-20?"visible":"hidden")};
+  upd=function(t){var F=(t*v)%(C*ld+160);
+   rows.forEach(function(row){row.forEach(function(p,i){var x0=i*ld,am=Math.max(0,Math.min(1,(F-x0)/40));p.setAttribute("cx",lx+x0+5*am*Math.sin(k*x0-w*t))})});
+   for(var m=0;m<5;m++){pos(cs[m],((Math.PI+w*t)/k)%lam+m*lam,F);pos(rs[m],(w*t/k)%lam+m*lam,F)}}
+ }else{
+  var N=26,x0=40,dx=20,by=140,mark=14,line=el("polyline",{fill:"none",stroke:"var(--line)","stroke-width":2},svg),ps=[];
+  el("line",{x1:x0+mark*dx,x2:x0+mark*dx,y1:60,y2:220,stroke:"var(--warm)","stroke-dasharray":"4 4",opacity:.6},svg);
+  for(var i=0;i<N;i++)ps.push(el("circle",{cx:x0+i*dx,cy:by,r:i===mark?8:6,fill:i===mark?"var(--warm)":"var(--cool)","data-f":i<9?1:i<18?2:3},svg));
+  var a=el("text",{x:x0+mark*dx-70,y:48},svg);a.textContent="One particle moves up and down only";
+  var b=el("text",{x:40,y:248},svg);b.textContent="Direction of wave  →";
+  upd=function(t){var f=(t*7.2)%(N+10),pts=[];
+   ps.forEach(function(p,i){var am=Math.max(0,Math.min(1,f-i)),y=by+38*am*Math.sin(2*Math.PI*i/12-3.77*t);p.setAttribute("cy",y);pts.push((x0+i*dx)+","+y)});
+   line.setAttribute("points",pts.join(" "))}
+ }
+ return{svg:svg,update:upd}}
+[].forEach.call(document.querySelectorAll("[data-fig]"),function(h){
+ var s=h.closest(".slide"),f=Figure(h,{type:h.getAttribute("data-fig")});
+ if(h.getAttribute("data-steps")){
+  var cap=document.createElement("div");cap.className="cap";var box=document.createElement("div");box.className="steps";
+  var T=["The wave begins when something disturbs one part of the medium.","That small movement causes nearby particles to shift slightly.","These particles then push on their neighbours, passing the disturbance forward."];
+  cap.textContent="Press a step to focus on that stage of the wave.";
+  ["All","1 · Disturbance","2 · Nearby particles","3 · Passed forward"].forEach(function(l,i){var b=document.createElement("button");b.textContent=l;b.setAttribute("aria-pressed",i===0);
+   b.onclick=function(){[].forEach.call(box.children,function(c){c.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");
+    if(i)f.svg.setAttribute("data-focus",i);else f.svg.removeAttribute("data-focus");cap.textContent=i?T[i-1]:"Press a step to focus on that stage of the wave."};box.appendChild(b)});
+  h.parentNode.appendChild(box);h.parentNode.appendChild(cap)}
+ figs.push({s:slides.indexOf(s),f:f})});
+function draw(t){figs.forEach(function(g){if(g.s===cur)g.f.update(T)})}
+var T=0,last=0;
+function loop(ts){var dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(!paused){T+=dt;draw()}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+function setP(v){paused=v;pp.textContent=v?"Play":"Pause"}
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+setP(paused);
+document.getElementById("prev").onclick=function(){go(cur-1)};
+document.getElementById("next").onclick=function(){go(cur+1)};
+pp.onclick=function(){setP(!paused)};document.getElementById("fs").onclick=fs;
+addEventListener("keydown",function(e){if(/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName))return;
+ var k=e.key;if(k==="ArrowRight"||k==="PageDown"||k===" "){e.preventDefault();go(cur+1)}
+ else if(k==="ArrowLeft"||k==="PageUp"){go(cur-1)}else if(k==="Home")go(0);else if(k==="End")go(slides.length-1);
+ else if(k==="p"||k==="P")setP(!paused);else if(k==="f"||k==="F")fs()});
+var sx=0;addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
+addEventListener("touchend",function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(cur+(d<0?1:-1))},{passive:true});
+fromHash();
+})();
+</script>
+</body>
+</html>
