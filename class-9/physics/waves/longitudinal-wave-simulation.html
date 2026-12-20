@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Longitudinal Wave Generator | Smart Board Edition</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        charcoal: '#0F1115',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #0F1115;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Subtle smart-board grid background */
+        .board-grid {
+            background-color: #0F1115;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Large touch-friendly sliders for smart boards */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+            width: 100%;
+            height: 28px;
+        }
+
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 9999px;
+            background: #232732;
+            border: 1px solid #333949;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #38bdf8;
+            margin-top: -8px;
+            border: 2px solid #0F1115;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+            transition: transform 0.12s ease;
+        }
+
+        input[type="range"]:hover::-webkit-slider-thumb,
+        input[type="range"]:active::-webkit-slider-thumb {
+            transform: scale(1.18);
+        }
+
+        input[type="range"].accent-indigo::-webkit-slider-thumb {
+            background: #818cf8;
+            box-shadow: 0 0 12px rgba(129, 140, 248, 0.55);
+        }
+
+        input[type="range"].accent-amber::-webkit-slider-thumb {
+            background: #fbbf24;
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.55);
+        }
+
+        input[type="range"].accent-emerald::-webkit-slider-thumb {
+            background: #34d399;
+            box-shadow: 0 0 12px rgba(52, 211, 153, 0.55);
+        }
+
+        /* Floating drawer smooth slide/fade */
+        #controlsDrawer {
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+        }
+        #controlsDrawer.drawer-closed {
+            transform: translateY(calc(100% + 24px));
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="text-slate-100 font-sans flex flex-col board-grid">
+
+    <!-- Minimal Top HUD Header -->
+    <header class="shrink-0 z-20 px-4 sm:px-6 h-16 sm:h-[70px] border-b border-white/10 bg-[#0F1115]/90 backdrop-blur-md flex items-center justify-between gap-3">
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 shrink-0 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center">
+                <svg class="w-6 h-6 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 6v12M7 6v12M9 6v12M10.5 6v12M13.5 6v12M17 6v12M21 6v12" />
+                </svg>
+            </div>
+            <div class="truncate">
+                <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white truncate">
+                    Longitudinal Wave Generator
+                </h1>
+            </div>
+        </div>
+
+        <!-- Live Readout Badges (Readable from across the classroom) -->
+        <div class="hidden md:flex items-center gap-2 lg:gap-3 font-mono text-sm lg:text-base">
+            <div class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
+                <span class="text-sky-400 font-bold">f</span>
+                <span class="text-slate-400">=</span>
+                <span id="hudFreq" class="text-white font-bold">1.00</span>
+                <span class="text-slate-400 text-xs">Hz</span>
+            </div>
+            <div class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
+                <span class="text-indigo-400 font-bold">&lambda;</span>
+                <span class="text-slate-400">=</span>
+                <span id="hudWavelength" class="text-white font-bold">3.00</span>
+                <span class="text-slate-400 text-xs">m</span>
+            </div>
+            <div class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 flex items-center gap-2">
+                <span class="text-amber-400 font-bold">A</span>
+                <span class="text-slate-400">=</span>
+                <span id="hudAmp" class="text-white font-bold">28</span>
+                <span class="text-slate-400 text-xs">px</span>
+            </div>
+            <div class="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-400/30 flex items-center gap-2">
+                <span class="text-emerald-400 font-bold">v = f&lambda; =</span>
+                <span id="hudSpeed" class="text-emerald-300 font-bold">3.00</span>
+                <span class="text-emerald-400/80 text-xs">m/s</span>
+            </div>
+        </div>
+
+        <!-- Quick Action Buttons -->
+        <div class="flex items-center gap-2 shrink-0">
+            <button id="playPauseBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-95 text-slate-950 font-bold text-sm sm:text-base transition-all shadow-lg shadow-sky-500/20" title="Play / Pause (Space)">
+                <svg id="pauseIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+                </svg>
+                <svg id="playIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                </svg>
+                <span id="playPauseText" class="hidden sm:inline">Pause</span>
+            </button>
+
+            <button id="toggleDrawerBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 active:scale-95 text-white font-semibold text-sm sm:text-base border border-white/15 transition-all" title="Toggle Controls (C)">
+                <svg class="w-5 h-5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                </svg>
+                <span>Controls</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Fullscreen Simulation Canvas Area -->
+    <main id="canvasContainer" class="relative flex-1 w-full overflow-hidden">
+        <canvas id="waveCanvas" class="block w-full h-full"></canvas>
+
+        <!-- Minimizable Floating Controls Panel (Starts Minimized) -->
+        <aside id="controlsDrawer" class="drawer-closed fixed bottom-4 left-1/2 -translate-x-1/2 w-[94vw] max-w-5xl z-30 rounded-2xl bg-[#151821]/95 backdrop-blur-xl border border-white/15 shadow-2xl p-4 sm:p-5">
+            <!-- Drawer Header -->
+            <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+                <div class="flex items-center gap-3">
+                    <h2 class="text-sm sm:text-base font-bold uppercase tracking-wider text-white">Simulation Controls</h2>
+                    <span class="hidden sm:inline-block text-xs font-mono text-slate-400 bg-white/5 px-2 py-0.5 rounded border border-white/10">
+                        Shortcuts: Space = Play/Pause &bull; C = Controls &bull; R = Reset
+                    </span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="drawerResetBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-slate-200 text-xs sm:text-sm font-semibold border border-white/10 transition-colors">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        Reset
+                    </button>
+                    <button id="closeDrawerBtn" type="button" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 border border-white/10 transition-colors" aria-label="Minimize controls">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Controls Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Left: Sliders -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
+                    <!-- Frequency -->
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+                            <span class="text-slate-200">Frequency <span class="text-sky-400 font-mono">(f)</span></span>
+                            <span class="font-mono text-sky-400 font-bold"><span id="valFreq">1.00</span> Hz</span>
+                        </div>
+                        <input id="freqSlider" type="range" min="0.2" max="2.5" step="0.05" value="1.0" />
+                    </div>
+
+                    <!-- Wavelength -->
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+                            <span class="text-slate-200">Wavelength <span class="text-indigo-400 font-mono">(&lambda;)</span></span>
+                            <span class="font-mono text-indigo-400 font-bold"><span id="valWavelength">3.00</span> m</span>
+                        </div>
+                        <input id="wavelengthSlider" class="accent-indigo" type="range" min="1.4" max="6.0" step="0.1" value="3.0" />
+                    </div>
+
+                    <!-- Amplitude -->
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+                            <span class="text-slate-200">Amplitude <span class="text-amber-400 font-mono">(A)</span></span>
+                            <span class="font-mono text-amber-400 font-bold"><span id="valAmp">28</span> px</span>
+                        </div>
+                        <input id="ampSlider" class="accent-amber" type="range" min="8" max="54" step="1" value="28" />
+                    </div>
+
+                    <!-- Time Scale / Speed Multiplier -->
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+                            <span class="text-slate-200">Time Scale</span>
+                            <span class="font-mono text-emerald-400 font-bold"><span id="valTimeScale">1.0</span>&times;</span>
+                        </div>
+                        <input id="timeScaleSlider" class="accent-emerald" type="range" min="0.2" max="2.5" step="0.1" value="1.0" />
+                    </div>
+
+                    <!-- Particle Density Selector -->
+                    <div class="sm:col-span-2 flex items-center justify-between gap-3 pt-1">
+                        <span class="text-xs sm:text-sm font-medium text-slate-300">Particle Density</span>
+                        <div class="inline-flex rounded-xl bg-black/40 p-1 border border-white/10">
+                            <button type="button" data-density="low" class="density-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors">Low</button>
+                            <button type="button" data-density="medium" class="density-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold bg-sky-500 text-slate-950 transition-colors">Medium</button>
+                            <button type="button" data-density="high" class="density-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors">High</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Smart Board Annotation Toggles -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-2.5 content-start">
+                    <label class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer text-xs sm:text-sm">
+                        <span class="text-slate-200 font-medium">C / R Labels</span>
+                        <input id="toggleLabels" type="checkbox" checked class="w-4 h-4 accent-sky-500 cursor-pointer" />
+                    </label>
+                    <label class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer text-xs sm:text-sm">
+                        <span class="text-slate-200 font-medium">Wavelength (&lambda;)</span>
+                        <input id="toggleWavelength" type="checkbox" checked class="w-4 h-4 accent-indigo-500 cursor-pointer" />
+                    </label>
+                    <label class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer text-xs sm:text-sm">
+                        <span class="text-slate-200 font-medium">Amplitude (A)</span>
+                        <input id="toggleAmplitude" type="checkbox" checked class="w-4 h-4 accent-amber-500 cursor-pointer" />
+                    </label>
+                    <label class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer text-xs sm:text-sm">
+                        <span class="text-slate-200 font-medium">Tracked Particles</span>
+                        <input id="toggleTracked" type="checkbox" checked class="w-4 h-4 accent-orange-500 cursor-pointer" />
+                    </label>
+                    <label class="col-span-2 flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer text-xs sm:text-sm">
+                        <span class="text-slate-200 font-medium">Equilibrium Lines</span>
+                        <input id="toggleEq" type="checkbox" checked class="w-4 h-4 accent-amber-500 cursor-pointer" />
+                    </label>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Simulation Script -->
+    <script>
+        (function() {
+            const container = document.getElementById('canvasContainer');
+            const canvas = document.getElementById('waveCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // Header HUD
+            const hudFreq = document.getElementById('hudFreq');
+            const hudWavelength = document.getElementById('hudWavelength');
+            const hudAmp = document.getElementById('hudAmp');
+            const hudSpeed = document.getElementById('hudSpeed');
+            const playPauseBtn = document.getElementById('playPauseBtn');
+            const playPauseText = document.getElementById('playPauseText');
+            const playIcon = document.getElementById('playIcon');
+            const pauseIcon = document.getElementById('pauseIcon');
+            const toggleDrawerBtn = document.getElementById('toggleDrawerBtn');
+
+            // Drawer
+            const controlsDrawer = document.getElementById('controlsDrawer');
+            const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+            const drawerResetBtn = document.getElementById('drawerResetBtn');
+
+            // Sliders
+            const freqSlider = document.getElementById('freqSlider');
+            const wavelengthSlider = document.getElementById('wavelengthSlider');
+            const ampSlider = document.getElementById('ampSlider');
+            const timeScaleSlider = document.getElementById('timeScaleSlider');
+            const valFreq = document.getElementById('valFreq');
+            const valWavelength = document.getElementById('valWavelength');
+            const valAmp = document.getElementById('valAmp');
+            const valTimeScale = document.getElementById('valTimeScale');
+
+            // Toggles
+            const toggleLabels = document.getElementById('toggleLabels');
+            const toggleWavelength = document.getElementById('toggleWavelength');
+            const toggleAmplitude = document.getElementById('toggleAmplitude');
+            const toggleTracked = document.getElementById('toggleTracked');
+            const toggleEq = document.getElementById('toggleEq');
+            const densityBtns = document.querySelectorAll('.density-btn');
+
+            const DENSITY_PRESETS = {
+                low:    { colSpacing: 32, rows: 7,  radius: 6.2 },
+                medium: { colSpacing: 22, rows: 9,  radius: 5.0 },
+                high:   { colSpacing: 15, rows: 12, radius: 3.9 }
+            };
+
+            const state = {
+                frequency: 1.0,
+                wavelengthMeters: 3.0,
+                amplitude: 28,
+                timeScale: 1.0,
+                density: 'medium',
+                isPlaying: true,
+                drawerOpen: false, // Starts minimized for unobstructed TV/Smart Board teaching
+                time: 0,
+                lastTimestamp: 0,
+                pixelsPerMeter: 120,
+                showLabels: true,
+                showWavelength: true,
+                showAmplitude: true,
+                showTracked: true,
+                showEq: true
+            };
+
+            let w = 1280;
+            let h = 640;
+
+            function resizeCanvas() {
+                const rect = container.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                w = Math.max(300, rect.width);
+                h = Math.max(240, rect.height);
+                canvas.width = w * dpr;
+                canvas.height = h * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                // Scale wavelength nicely to fill smart board width
+                state.pixelsPerMeter = Math.max(70, Math.min(180, w / 9.5));
+            }
+
+            function updateReadouts() {
+                const v = state.frequency * state.wavelengthMeters;
+                hudFreq.textContent = state.frequency.toFixed(2);
+                hudWavelength.textContent = state.wavelengthMeters.toFixed(2);
+                hudAmp.textContent = state.amplitude;
+                hudSpeed.textContent = v.toFixed(2);
+
+                valFreq.textContent = state.frequency.toFixed(2);
+                valWavelength.textContent = state.wavelengthMeters.toFixed(2);
+                valAmp.textContent = state.amplitude;
+                valTimeScale.textContent = state.timeScale.toFixed(1);
+            }
+
+            function setPlaying(playing) {
+                state.isPlaying = playing;
+                if (playing) {
+                    playPauseText.textContent = 'Pause';
+                    playIcon.classList.add('hidden');
+                    pauseIcon.classList.remove('hidden');
+                } else {
+                    playPauseText.textContent = 'Play';
+                    playIcon.classList.remove('hidden');
+                    pauseIcon.classList.add('hidden');
+                }
+            }
+
+            function setDrawerOpen(open) {
+                state.drawerOpen = open;
+                if (open) {
+                    controlsDrawer.classList.remove('drawer-closed');
+                } else {
+                    controlsDrawer.classList.add('drawer-closed');
+                }
+            }
+
+            function drawDoubleArrow(x1, x2, y, color, label, fontSize = 15, labelAbove = true) {
+                const head = 9;
+                ctx.save();
+                ctx.strokeStyle = color;
+                ctx.fillStyle = color;
+                ctx.lineWidth = 3;
+
+                ctx.beginPath();
+                ctx.moveTo(x1, y);
+                ctx.lineTo(x2, y);
+                ctx.stroke();
+
+                // Left arrowhead
+                ctx.beginPath();
+                ctx.moveTo(x1, y);
+                ctx.lineTo(x1 + head, y - head * 0.65);
+                ctx.lineTo(x1 + head, y + head * 0.65);
+                ctx.closePath();
+                ctx.fill();
+
+                // Right arrowhead
+                ctx.beginPath();
+                ctx.moveTo(x2, y);
+                ctx.lineTo(x2 - head, y - head * 0.65);
+                ctx.lineTo(x2 - head, y + head * 0.65);
+                ctx.closePath();
+                ctx.fill();
+
+                if (label) {
+                    ctx.font = `700 ${fontSize}px "JetBrains Mono", monospace`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = labelAbove ? 'bottom' : 'top';
+                    const textY = labelAbove ? y - 10 : y + 10;
+                    ctx.fillText(label, (x1 + x2) / 2, textY);
+                }
+                ctx.restore();
+            }
+
+            function drawArrow(x1, x2, y, color, label) {
+                const head = 10;
+                ctx.save();
+                ctx.strokeStyle = color;
+                ctx.fillStyle = color;
+                ctx.lineWidth = 3;
+
+                ctx.beginPath();
+                ctx.moveTo(x1, y);
+                ctx.lineTo(x2, y);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(x2, y);
+                ctx.lineTo(x2 - head, y - head * 0.6);
+                ctx.lineTo(x2 - head, y + head * 0.6);
+                ctx.closePath();
+                ctx.fill();
+
+                if (label) {
+                    ctx.font = '700 14px "Inter", sans-serif';
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(label, x2 + 12, y);
+                }
+                ctx.restore();
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+
+                const padX = Math.max(24, w * 0.03);
+                const simWidth = w - padX * 2;
+                const lambdaPx = state.wavelengthMeters * state.pixelsPerMeter;
+                const k = (2 * Math.PI) / lambdaPx;
+                const omega = 2 * Math.PI * state.frequency;
+                const phaseOffset = omega * state.time;
+
+                // Generous, centered wave chamber filling the TV/Smart Board screen
+                const topPad = Math.max(76, h * 0.14);
+                const bottomPad = Math.max(82, h * 0.15);
+                const tubeTop = topPad;
+                const tubeBottom = h - bottomPad;
+                const tubeHeight = Math.max(120, tubeBottom - tubeTop);
+
+                // 1. Subtle Pressure/Density Heatmap inside wave chamber
+                const heatStep = 8;
+                for (let x = padX; x < padX + simWidth; x += heatStep) {
+                    const xRel = x - padX;
+                    const density = -Math.cos(k * xRel - phaseOffset);
+                    if (density > 0) {
+                        ctx.fillStyle = `rgba(56, 189, 248, ${density * 0.18})`;
+                    } else {
+                        ctx.fillStyle = `rgba(99, 102, 241, ${Math.abs(density) * 0.06})`;
+                    }
+                    ctx.fillRect(x, tubeTop, heatStep + 1, tubeHeight);
+                }
+
+                // Chamber border
+                ctx.save();
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(padX, tubeTop, simWidth, tubeHeight, 18);
+                ctx.stroke();
+                ctx.restore();
+
+                // 2. Top-left Propagation Arrow (v) & Top-right Particle Oscillation Legend
+                const legendY = Math.max(28, tubeTop * 0.36);
+                drawArrow(padX + 12, padX + 115, legendY, '#34d399', 'Wave Propagation (v)');
+
+                if (w > 640) {
+                    const rightStart = w - padX - 245;
+                    drawDoubleArrow(rightStart, rightStart + 52, legendY, '#f97316', '', 13);
+                    ctx.save();
+                    ctx.font = '700 14px "Inter", sans-serif';
+                    ctx.fillStyle = '#fb923c';
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('Particle Oscillation', rightStart + 62, legendY);
+                    ctx.restore();
+                }
+
+                // 3. Particle Grid Setup
+                const preset = DENSITY_PRESETS[state.density];
+                const cols = Math.max(20, Math.floor(simWidth / preset.colSpacing));
+                const rows = preset.rows;
+                const colSpacing = simWidth / (cols - 1);
+                const innerPadY = Math.max(24, tubeHeight * 0.08);
+                const rowSpacing = (tubeHeight - innerPadY * 2) / (rows - 1);
+                const startY = tubeTop + innerPadY;
+
+                const trackedCols = [
+                    Math.round(cols * 0.24),
+                    Math.round(cols * 0.50),
+                    Math.round(cols * 0.76)
+                ];
+                const primaryTrackedCol = trackedCols[1];
+
+                // Equilibrium dashed lines
+                if (state.showEq && state.showTracked) {
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(251, 191, 36, 0.38)';
+                    ctx.setLineDash([6, 6]);
+                    ctx.lineWidth = 1.5;
+                    trackedCols.forEach(cIdx => {
+                        const eqX = padX + cIdx * colSpacing;
+                        ctx.beginPath();
+                        ctx.moveTo(eqX, tubeTop + 8);
+                        ctx.lineTo(eqX, tubeBottom - 8);
+                        ctx.stroke();
+                    });
+                    ctx.restore();
+                }
+
+                // 4. Draw Particles (clipped inside rounded chamber)
+                ctx.save();
+                ctx.beginPath();
+                ctx.roundRect(padX + 2, tubeTop + 2, simWidth - 4, tubeHeight - 4, 16);
+                ctx.clip();
+
+                for (let c = 0; c < cols; c++) {
+                    const x0 = c * colSpacing;
+                    const displacement = state.amplitude * Math.sin(k * x0 - phaseOffset);
+                    const x = padX + x0 + displacement;
+                    const density = -Math.cos(k * x0 - phaseOffset);
+                    const isTracked = state.showTracked && trackedCols.includes(c);
+
+                    for (let r = 0; r < rows; r++) {
+                        const y = startY + r * rowSpacing;
+                        ctx.beginPath();
+                        if (isTracked) {
+                            const rTracked = preset.radius * 1.38;
+                            ctx.arc(x, y, rTracked, 0, Math.PI * 2);
+                            ctx.fillStyle = '#f97316';
+                            ctx.shadowColor = 'rgba(249, 115, 22, 0.85)';
+                            ctx.shadowBlur = 12;
+                            ctx.fill();
+                            ctx.shadowBlur = 0;
+                            ctx.strokeStyle = '#ffedd5';
+                            ctx.lineWidth = 1.5;
+                            ctx.stroke();
+                        } else {
+                            const rDot = preset.radius + Math.max(0, density) * 0.9;
+                            ctx.arc(x, y, rDot, 0, Math.PI * 2);
+                            if (density > 0.05) {
+                                // Compression: bright cyan glow
+                                const alpha = 0.65 + density * 0.35;
+                                ctx.fillStyle = `rgba(56, 189, 248, ${alpha})`;
+                            } else {
+                                // Rarefaction: muted cool slate-blue
+                                const alpha = 0.32 + (1 + density) * 0.25;
+                                ctx.fillStyle = `rgba(129, 140, 248, ${alpha})`;
+                            }
+                            ctx.fill();
+                        }
+                    }
+                }
+                ctx.restore();
+
+                // 5. Compute Compression & Rarefaction X centers
+                const compressionXs = [];
+                const rarefactionXs = [];
+                const minN = Math.floor((-phaseOffset) / (2 * Math.PI)) - 1;
+                const maxN = Math.ceil((k * simWidth - phaseOffset) / (2 * Math.PI)) + 1;
+
+                for (let n = minN; n <= maxN; n++) {
+                    const compXRel = ((2 * n + 1) * Math.PI + phaseOffset) / k;
+                    if (compXRel >= 40 && compXRel <= simWidth - 40) {
+                        compressionXs.push(padX + compXRel);
+                    }
+                    const rareXRel = (2 * n * Math.PI + phaseOffset) / k;
+                    if (rareXRel >= 40 && rareXRel <= simWidth - 40) {
+                        rarefactionXs.push(padX + rareXRel);
+                    }
+                }
+
+                // Dynamic "COMPRESSION" and "RAREFACTION" labels above chamber
+                if (state.showLabels) {
+                    ctx.save();
+                    const labelFont = w < 640 ? 12 : 16;
+                    ctx.font = `800 ${labelFont}px "Inter", sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'bottom';
+
+                    compressionXs.forEach(cx => {
+                        ctx.fillStyle = '#38bdf8';
+                        ctx.fillText('COMPRESSION', cx, tubeTop - 12);
+                    });
+
+                    rarefactionXs.forEach(rx => {
+                        ctx.fillStyle = '#94a3b8';
+                        ctx.fillText('RAREFACTION', rx, tubeTop - 12);
+                    });
+                    ctx.restore();
+                }
+
+                // 6. Wavelength (λ) Double-Headed Bracket below chamber
+                if (state.showWavelength && compressionXs.length >= 2) {
+                    const x1 = compressionXs[0];
+                    const x2 = compressionXs[1];
+                    const bracketY = tubeBottom + Math.min(48, bottomPad * 0.56);
+
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(129, 140, 248, 0.45)';
+                    ctx.setLineDash([4, 4]);
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(x1, tubeBottom);
+                    ctx.lineTo(x1, bracketY + 6);
+                    ctx.moveTo(x2, tubeBottom);
+                    ctx.lineTo(x2, bracketY + 6);
+                    ctx.stroke();
+                    ctx.restore();
+
+                    drawDoubleArrow(
+                        x1, x2, bracketY, '#818cf8',
+                        `λ = ${state.wavelengthMeters.toFixed(2)} m`,
+                        w < 640 ? 13 : 16,
+                        true
+                    );
+                }
+
+                // 7. Amplitude (A) Indicator around Primary Tracked Particle
+                if (state.showAmplitude && state.showTracked) {
+                    const eqX = padX + primaryTrackedCol * colSpacing;
+                    const s = state.amplitude * Math.sin(k * (primaryTrackedCol * colSpacing) - phaseOffset);
+                    const ampY = tubeBottom + Math.min(20, bottomPad * 0.24);
+
+                    ctx.save();
+                    // Equilibrium center tick
+                    ctx.strokeStyle = 'rgba(251, 191, 36, 0.7)';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(eqX, ampY - 8);
+                    ctx.lineTo(eqX, ampY + 8);
+                    ctx.stroke();
+
+                    // Full oscillation span (-A to +A)
+                    ctx.strokeStyle = 'rgba(251, 191, 36, 0.28)';
+                    ctx.lineWidth = 4;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(eqX - state.amplitude, ampY);
+                    ctx.lineTo(eqX + state.amplitude, ampY);
+                    ctx.stroke();
+
+                    // Active displacement vector from equilibrium
+                    ctx.strokeStyle = '#fbbf24';
+                    ctx.lineWidth = 4;
+                    ctx.beginPath();
+                    ctx.moveTo(eqX, ampY);
+                    ctx.lineTo(eqX + s, ampY);
+                    ctx.stroke();
+
+                    ctx.font = '700 13px "JetBrains Mono", monospace';
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'top';
+                    ctx.fillText(`A = ${state.amplitude} px`, eqX, ampY + 12);
+                    ctx.restore();
+                }
+            }
+
+            function animate(timestamp) {
+                if (!state.lastTimestamp) state.lastTimestamp = timestamp;
+                const dt = Math.min((timestamp - state.lastTimestamp) / 1000, 0.05);
+                state.lastTimestamp = timestamp;
+
+                if (state.isPlaying) {
+                    state.time += dt * state.timeScale;
+                }
+
+                draw();
+                requestAnimationFrame(animate);
+            }
+
+            function resetSimulation() {
+                state.frequency = 1.0;
+                state.wavelengthMeters = 3.0;
+                state.amplitude = 28;
+                state.timeScale = 1.0;
+                state.time = 0;
+
+                freqSlider.value = 1.0;
+                wavelengthSlider.value = 3.0;
+                ampSlider.value = 28;
+                timeScaleSlider.value = 1.0;
+
+                setPlaying(true);
+                updateReadouts();
+                draw();
+            }
+
+            // Event Listeners
+            playPauseBtn.addEventListener('click', () => setPlaying(!state.isPlaying));
+            toggleDrawerBtn.addEventListener('click', () => setDrawerOpen(!state.drawerOpen));
+            closeDrawerBtn.addEventListener('click', () => setDrawerOpen(false));
+            drawerResetBtn.addEventListener('click', resetSimulation);
+
+            freqSlider.addEventListener('input', (e) => {
+                state.frequency = parseFloat(e.target.value);
+                updateReadouts();
+            });
+
+            wavelengthSlider.addEventListener('input', (e) => {
+                state.wavelengthMeters = parseFloat(e.target.value);
+                updateReadouts();
+            });
+
+            ampSlider.addEventListener('input', (e) => {
+                state.amplitude = parseInt(e.target.value, 10);
+                updateReadouts();
+            });
+
+            timeScaleSlider.addEventListener('input', (e) => {
+                state.timeScale = parseFloat(e.target.value);
+                updateReadouts();
+            });
+
+            densityBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.density = btn.dataset.density;
+                    densityBtns.forEach(b => {
+                        if (b === btn) {
+                            b.className = 'density-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold bg-sky-500 text-slate-950 transition-colors';
+                        } else {
+                            b.className = 'density-btn px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors';
+                        }
+                    });
+                    draw();
+                });
+            });
+
+            toggleLabels.addEventListener('change', (e) => { state.showLabels = e.target.checked; draw(); });
+            toggleWavelength.addEventListener('change', (e) => { state.showWavelength = e.target.checked; draw(); });
+            toggleAmplitude.addEventListener('change', (e) => { state.showAmplitude = e.target.checked; draw(); });
+            toggleTracked.addEventListener('change', (e) => { state.showTracked = e.target.checked; draw(); });
+            toggleEq.addEventListener('change', (e) => { state.showEq = e.target.checked; draw(); });
+
+            // Keyboard Shortcuts (Space = Play/Pause, C = Controls, R = Reset)
+            window.addEventListener('keydown', (e) => {
+                if (e.target.tagName === 'INPUT') return;
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    setPlaying(!state.isPlaying);
+                } else if (e.key === 'c' || e.key === 'C') {
+                    setDrawerOpen(!state.drawerOpen);
+                } else if (e.key === 'r' || e.key === 'R') {
+                    resetSimulation();
+                }
+            });
+
+            // Responsive sizing via ResizeObserver + window resize fallback
+            if (typeof ResizeObserver !== 'undefined') {
+                const ro = new ResizeObserver(() => {
+                    resizeCanvas();
+                    draw();
+                });
+                ro.observe(container);
+            }
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                draw();
+            });
+
+            // Start on load
+            window.addEventListener('load', () => {
+                resizeCanvas();
+                updateReadouts();
+                requestAnimationFrame(animate);
+            });
+        })();
+    </script>
+</body>
+</html>
