@@ -669,6 +669,22 @@
       });
 
       // --- 5. Drawing Helper Functions ---
+      // Smart TV compatible rounded rectangle helper (avoids ctx.roundRect crash on older Chrome)
+      function drawRoundedRectPath(x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + w - radius, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+        ctx.lineTo(x + w, y + h - radius);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+        ctx.lineTo(x + radius, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+      }
+
       function drawArrowHead(x, y, angle, size, color) {
         ctx.save();
         ctx.translate(x, y);
@@ -698,20 +714,19 @@
         ctx.restore();
       }
 
-      function drawPillLabel(text, x, y, color, bgColor = 'rgba(2, 8, 19, 0.85)', fontSize = 14) {
+      function drawPillLabel(text, x, y, color, bgColor = 'rgba(2, 8, 19, 0.92)', fontSize = 16) {
         ctx.save();
-        ctx.font = `700 ${fontSize}px "Inter", sans-serif`;
+        ctx.font = `700 ${fontSize}px "Inter", Arial, sans-serif`;
         const metrics = ctx.measureText(text);
-        const padX = 11;
-        const padY = 6;
+        const padX = 13;
+        const padY = 7;
         const w = metrics.width + padX * 2;
         const h = fontSize + padY * 2;
 
         ctx.fillStyle = bgColor;
         ctx.strokeStyle = color;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.roundRect(x - w / 2, y - h / 2, w, h, 999);
+        ctx.lineWidth = 2;
+        drawRoundedRectPath(x - w / 2, y - h / 2, w, h, 999);
         ctx.fill();
         ctx.stroke();
 
@@ -825,27 +840,29 @@
           });
         }
 
-        // D. Main Glowing Cyan Transverse Wave
+        // D. Main Bright Cyan Transverse Wave (TV-optimized, no heavy shadowBlur lag)
         ctx.save();
         ctx.beginPath();
-        for (let x = startX; x <= endX; x += 3) {
+        for (let x = startX; x <= endX; x += 4) {
           const y = getY(x);
           if (x === startX) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        // Subtle outer glow
-        ctx.strokeStyle = COLORS.wave;
-        ctx.lineWidth = 5.5;
+        // Soft wide outer stroke simulates glow cheaply on smart TVs
+        ctx.strokeStyle = 'rgba(0, 242, 254, 0.25)';
+        ctx.lineWidth = 15;
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
-        ctx.shadowColor = COLORS.waveGlow;
-        ctx.shadowBlur = 18;
         ctx.stroke();
 
-        // Crisp bright inner core
-        ctx.shadowBlur = 0;
+        // Bold vibrant main wave
+        ctx.strokeStyle = COLORS.wave;
+        ctx.lineWidth = 7;
+        ctx.stroke();
+
+        // Crisp bright inner core for back-of-classroom visibility
         ctx.strokeStyle = '#e0faff';
-        ctx.lineWidth = 1.8;
+        ctx.lineWidth = 2.4;
         ctx.stroke();
         ctx.restore();
 
@@ -859,10 +876,8 @@
 
             ctx.save();
             ctx.beginPath();
-            ctx.arc(x, y, isHighlighted ? 8.5 : 4.5, 0, Math.PI * 2);
+            ctx.arc(x, y, isHighlighted ? 9.5 : 5, 0, Math.PI * 2);
             ctx.fillStyle = isHighlighted ? COLORS.guide : COLORS.particle;
-            ctx.shadowColor = isHighlighted ? 'rgba(250, 204, 21, 0.9)' : 'rgba(56, 189, 248, 0.6)';
-            ctx.shadowBlur = isHighlighted ? 14 : 6;
             ctx.fill();
 
             if (isHighlighted) {
@@ -1128,9 +1143,7 @@
 
       // --- 8. Initialize ---
       updateReadouts();
-      window.onload = function () {
-        requestAnimationFrame(render);
-      };
+      requestAnimationFrame(render);
     })();
   </script>
 </body>
