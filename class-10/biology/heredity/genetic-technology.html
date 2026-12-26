@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Genetic Technology</title><meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A class slide deck on genetic technology, its applications and selective breeding, with an animated gene-transfer diagram. Large text for a TV or smart board.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;700&display=swap">
+<style>
+:root{--bg:#dfe4ea;--card:#fdfdfc;--ink:#17202b;--mute:#566273;--a:#b84312;--b:#0b6f86;--g:#d99a00}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1117;--card:#18202b;--ink:#eef2f7;--mute:#a9b5c4;--a:#ff9461;--b:#55c7df;--g:#ffc43d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1117;--card:#18202b;--ink:#eef2f7;--mute:#a9b5c4;--a:#ff9461;--b:#55c7df;--g:#ffc43d;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;padding:0 max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px))}
+#view{flex:1;position:relative;overflow:hidden;min-height:0}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
+.slide{position:absolute;inset:0;background:var(--card);border-radius:18px;padding:40px 56px;display:flex;flex-direction:column;gap:22px;opacity:0;transform:translateX(30px);transition:.3s;overflow:auto}
+.slide.past{transform:translateX(-30px)}.slide.active{opacity:1;transform:none}
+h1,h2{font-family:'Space Grotesk',sans-serif;margin:0;line-height:1.15}h1{font-size:64px;color:var(--a)}h2{font-size:48px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:22px;font-size:32px;line-height:1.38}
+li{position:relative;padding-left:34px}li:before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:12px;border-radius:9px;background:var(--a)}
+b{color:var(--a)}i{font-style:normal;font-weight:700;color:var(--b)}
+svg{width:100%;min-height:0;flex:1}svg text{font:700 24px Inter,sans-serif;fill:var(--ink)}
+.toc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+button{font:700 18px Inter,sans-serif;background:var(--card);color:var(--ink);border:2px solid var(--mute);border-radius:10px;padding:8px 14px;cursor:pointer}
+button.on{border-color:var(--a);color:var(--a)}.row{display:flex;gap:12px;flex-wrap:wrap}.cap{font-size:28px;margin:0;min-height:76px}
+nav{display:flex;gap:10px;align-items:center;justify-content:center;padding:8px 0;flex-wrap:wrap}
+#dots{display:flex;gap:6px}#dots span{width:10px;height:10px;border-radius:9px;background:var(--mute);cursor:pointer}#dots span.on{width:28px;background:var(--a)}
+@media(max-width:799px){#stage{position:static;width:auto;height:100%;transform:none!important}.slide{padding:20px}h1{font-size:36px}h2{font-size:28px}ul,.cap{font-size:20px}.toc{grid-template-columns:1fr}svg{flex:none}#dots{display:none}}
+</style></head><body>
+<div id="view"><div id="stage"></div></div>
+<nav><button id="prev">‹ Prev</button><span id="dots"></span><span id="count"></span><button id="next">Next ›</button><button id="play">Pause</button><button id="full">Full screen</button></nav>
+<script>
+const S=[
+['Genetic Technology'],
+['Gene',['A **gene** is a segment of **DNA** that contains the instructions for performing a specific function in an organism.']],
+['Genetic Technology',['**Genetic technology** is the modern scientific process to bring necessary changes in the body of a living organism through the modification in the **genetic composition**.','It includes a range of activities concerned with understanding **gene expression and sequence**, taking advantage of natural genetic variation, modifying genes, and transferring genes to new hosts.','Examples include changing pairs of **nitrogen bases**, or adding or deleting genes in DNA.']],
+['Genetic Engineering',['Desired gene segment(s) from one cell are transferred into a **target cell** through **genetic engineering technology**.','Genetic engineers use some enzymes as **genetic scissors** (cutting/deleting genes) and other enzymes as ~~glue~~ (joining/adding genes) after transfer to the new chromosome.','Genes are modified by genetic engineering technology to produce a **desired character** in an organism or to remove genes causing **diseases**.']],
+['How Genes Are Transferred','fig'],
+['Applications: Agriculture',['Developing **high-yield crops** that produce more food.','Producing **pest-resistant** and **disease-resistant** plants.','Creating crops that tolerate **drought, heat, or poor soil**.','Improving the **taste and nutritional value** of food crops.','Reducing the use of harmful **pesticides and fertilizers**.']],
+['Applications: Forensic Science',['**DNA testing:** Each person has a unique DNA sequence, so DNA testing helps identify individuals with great accuracy.','One main use is ~~criminal investigation~~, to match DNA from crime scenes with suspects.','Another is ~~paternity testing~~, to determine biological relationships.','Another is ~~disaster victim identification~~, when physical features cannot be recognized.']],
+['Selective Breeding',['The process of choosing and mating plants or animals with specific desirable characteristics so that their offspring also show those traits is known as **selective breeding**.','**Example:** If a cross is made between cows that give more milk and have high resistance to diseases for many generations, then these characters will be established in future generations, removing other undesired characters.']],
+['Method 1: Inbreeding',['**Inbreeding** is breeding of closely related individuals continuously so that the offspring inherit a similar set of genes.','The traits of the parents appear more clearly and more consistently in the next generation.','The chances of ~~genetic disorders~~ increase because related individuals may carry the same harmful gene.','Examples are Siamese cat and Labrador retriever dog.']],
+['Method 2: Line Breeding',['**Line breeding** works the same as inbreeding, but instead of mating close relatives, breeders select ~~distantly related individuals~~ from the same family line.','Through this approach, desirable traits remain present while the risk of health problems decreases.','It is commonly used in **horse breeding** to preserve strength and speed while avoiding inherited defects.']],
+['Method 3: Self-pollination',['Many flowering plants contain both **male and female reproductive organs** in the same flower.','Because of this structure, pollen from the same flower can fertilize the ovule.','The seeds grow into plants that are genetically similar to the parent plant, with small differences.','It is common in plants like pea, wheat, and rice.','**Note:** It is naturally a pollination mechanism, also used in plant breeding to keep lines uniform.']],
+['Method 4: Cross-breeding',['**Cross-breeding** is the practice of mating between two individuals from different breeds or varieties.','It helps combine specific desired characters from both parents in the upcoming offspring.','The offspring produced are called ~~hybrids~~.','**Example:** A mule is a sterile hybrid produced by crossing a horse and a donkey.','It combines the strength of the horse with the endurance of the donkey.']]];
+const md=t=>t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/~~(.+?)~~/g,'<i>$1</i>');
+const fig='<svg viewBox="0 0 1100 330" role="img" aria-label="A gene segment is cut from one cell, moved, and joined into a target cell"><g fill="none" stroke="var(--mute)" stroke-width="4"><ellipse cx="250" cy="170" rx="230" ry="130"/><ellipse cx="850" cy="170" rx="230" ry="130"/></g><g stroke="var(--b)" stroke-width="26"><path d="M90 190H190M310 190H410M690 190H790M910 190H1010"/></g><rect class="gene" x="190" y="177" width="120" height="26" fill="var(--a)"/><text class="sc" text-anchor="middle" y="150" fill="var(--g)">✂ enzyme</text><text class="gl" x="850" y="240" text-anchor="middle">enzyme glue</text><text x="250" y="325" text-anchor="middle">One cell</text><text x="850" y="325" text-anchor="middle">Target cell</text></svg>';
+const steps=[['1 · Cut','Genetic engineers use some enzymes as genetic scissors (cutting/deleting genes).'],['2 · Transfer','Desired gene segment(s) from one cell are transferred into a target cell.'],['3 · Join','Other enzymes are used as glue (joining/adding genes) after transfer to the new chromosome.']];
+const stage=document.getElementById('stage');
+stage.innerHTML=S.map(([h,c],i)=>'<section class="slide">'+(i==0?'<h1>'+h+'</h1>'+fig+'<div class="toc">'+S.slice(1).map((s,j)=>'<button data-go="'+(j+1)+'">'+s[0]+'</button>').join('')+'</div>':'<h2>'+h+'</h2>'+(c=='fig'?fig+'<div class="row">'+steps.map((s,k)=>'<button data-step="'+k+'">'+s[0]+'</button>').join('')+'<button data-step="-1">Play all</button></div><p class="cap"></p>':'<ul>'+c.map(t=>'<li>'+md(t)+'</li>').join('')+'</ul>'))+'</section>').join('');
+const sl=[...stage.children],$=id=>document.getElementById(id);
+$('dots').innerHTML=S.map((_,i)=>'<span data-go="'+i+'"></span>').join('');
+let cur=0,t=0,last=0,focus=-1,run=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));sl.forEach((s,i)=>{s.classList.toggle('active',i==cur);s.classList.toggle('past',i<cur);s.inert=i!=cur;s.setAttribute('aria-hidden',i!=cur)});[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i==cur));$('count').textContent=cur+1+' / '+S.length;if(location.hash!='#slide-'+(cur+1))history.replaceState(null,'','#slide-'+(cur+1))}
+function draw(){const k=focus<0?Math.floor(t):focus,f=t%1,e=Math.min(1,f*1.25),x=k==0?190:k==2?790:190+600*e,y=k==0?177-35*e:k==2?142+35*e:142-60*Math.sin(Math.PI*e);
+sl[cur].querySelectorAll('svg').forEach(v=>{const q=c=>v.querySelector(c);q('.gene').setAttribute('x',x);q('.gene').setAttribute('y',y);q('.sc').setAttribute('x',250);q('.sc').style.opacity=k==0?1:0;q('.gl').style.opacity=k==2?1:0});
+const c=sl[cur].querySelector('.cap');if(c){c.textContent=steps[k][1];sl[cur].querySelectorAll('[data-step]').forEach(b=>b.classList.toggle('on',+b.dataset.step==k))}}
+function tick(now){if(run){t+=Math.min(now-last,100)/3000;t=focus<0?t%3:t%1}last=now;draw();requestAnimationFrame(tick)}
+function play(){run=!run;$('play').textContent=run?'Pause':'Play'}
+function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}
+addEventListener('click',e=>{const b=e.target.closest('button,span');if(!b)return;if(b.dataset.go)go(+b.dataset.go);if(b.dataset.step){focus=+b.dataset.step;t=run?0:.99}b.blur?.()});
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);$('play').onclick=play;$('full').onclick=full;
+addEventListener('keydown',e=>{const k=e.key,m={ArrowRight:cur+1,PageDown:cur+1,' ':cur+1,ArrowLeft:cur-1,PageUp:cur-1,Home:0,End:S.length-1};if(k in m){e.preventDefault();go(m[k])}else if(k=='p'||k=='P')play();else if(k=='f'||k=='F')full()});
+let sx,sy;addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-sy))go(cur+(dx<0?1:-1))});
+const fromHash=()=>go((+location.hash.slice(7)||1)-1);addEventListener('hashchange',fromHash);
+new ResizeObserver(()=>{const v=$('view'),w=v.clientWidth,h=v.clientHeight,s=Math.min(w/1280,h/720);stage.style.transform='translate('+(w-1280*s)/2+'px,'+(h-720*s)/2+'px) scale('+s+')'}).observe($('view'));
+if(!run)$('play').textContent='Play';fromHash();requestAnimationFrame(tick);
+</script></body></html>
