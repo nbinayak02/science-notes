@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemicals Used in Daily Life</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&family=Sora:wght@700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* THEME: fill every value to suit the chapter; none has a default */
+:root{--bg:#f1e6d2;--stage:#fffaf0;--ink:#2b2118;--head:#8a2d14;--key:#a8360c;--accent:#4d6b1f;--soft:#fdecc4;--soft2:#e9f0d5;--line:#e6d5b3;--muted:#8c7b65}
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:Lexend,"Noto Sans Devanagari",Verdana,system-ui,sans-serif}
+#vp{flex:1;position:relative;overflow:hidden;min-height:0}
+#stage{position:absolute;width:1280px;height:720px;transform-origin:0 0;background:var(--stage);border-radius:18px;overflow:hidden;box-shadow:0 8px 40px rgba(20,30,50,.15)}
+.track{position:relative;height:100%}
+.slide{position:absolute;inset:0;visibility:hidden;padding:36px 64px;overflow-y:auto}
+.eye{font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px}
+h1,h2{font-family:Sora,system-ui,sans-serif;color:var(--head);line-height:1.1}
+h1{font-size:100px;margin-bottom:28px}
+h2{font-size:60px;margin-bottom:28px}
+ul,ol{list-style:none}
+ul li{position:relative;padding-left:40px;font-size:37px;line-height:1.35;margin-bottom:22px}
+ul li::before{content:"";position:absolute;left:0;top:.5em;width:16px;height:16px;border-radius:50%;background:var(--accent)}
+.k{color:var(--key);font-weight:600}
+.def{border-left:8px solid var(--head);background:var(--soft);border-radius:12px;padding:20px 28px;font-size:37px;line-height:1.35;margin-bottom:24px}
+.toc{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.toc a{color:var(--ink);text-decoration:none;display:flex;gap:18px;font-size:36px;padding:17px 0;border-bottom:2px solid var(--line)}
+.toc a[data-go]{cursor:pointer}
+.toc b{color:var(--head)}
+.slide.on{visibility:visible}
+.on>*:not(.page),.on li{animation:glide .7s cubic-bezier(.16,1,.3,1) both}
+.on>ul,.on>ol{animation:none}
+.on h1,.on h2{animation-delay:.07s}.on .def{animation-delay:.14s}
+.on li:nth-child(1){animation-delay:.16s}.on li:nth-child(2){animation-delay:.24s}.on li:nth-child(3){animation-delay:.32s}.on li:nth-child(4){animation-delay:.4s}.on li:nth-child(n+5){animation-delay:.48s}
+.back .on *{--from:-90px}
+@keyframes glide{from{opacity:0;transform:translateX(var(--from,90px))}}
+@media (prefers-reduced-motion:reduce){.on *{animation:none!important}}
+.row{display:flex;gap:16px;align-items:stretch;justify-content:center;margin:8px 0 22px}
+.box{flex:1;border-radius:16px;padding:18px;font-size:32px;line-height:1.35;text-align:center;background:var(--soft);border:3px solid var(--head);display:flex;flex-direction:column;justify-content:center}
+.box.w{background:var(--soft2);border-color:var(--accent)}
+.arr{align-self:center;font-size:48px;color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+.grid .box{text-align:left;padding:8px 22px;font-size:30px}.grid .box.top{background:var(--soft2);border-color:var(--accent)}
+.rings{width:470px;height:470px;border-radius:50%;background:var(--soft);border:4px solid var(--head);margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:40px 0 18px;font-size:34px}
+.rings div{width:310px;height:310px;border-radius:50%;background:var(--soft2);border:4px solid var(--accent);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.two{display:flex;gap:40px;align-items:center}.two>ul{flex:1}.two>.rings{flex:none}
+.bar{display:grid;grid-template-columns:390px 1fr 150px;gap:18px;align-items:center;font-size:32px;margin-bottom:34px}
+.bar i{display:block;height:46px;border-radius:8px;background:var(--head)}
+.photo{text-align:center}.photo img{height:450px;max-width:100%;object-fit:contain;border-radius:14px}.photo figcaption{font-size:40px;font-weight:600;margin-top:12px}
+.page{position:absolute;right:24px;bottom:12px;font-size:16px;color:var(--muted)}
+nav{display:flex;justify-content:center;align-items:center;gap:10px;padding:6px;font-size:14px;color:var(--muted)}
+button{font:inherit;padding:4px 14px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:99px;cursor:pointer}
+button:disabled{opacity:.4}
+.dots{display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:9px;background:var(--muted)}
+.dots i.on{width:22px;background:var(--accent)}
+/* pickle-jar lid: gingham band */
+#stage::after{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,var(--head) 0 28px,#f0a818 28px 56px)}
+.cover h1{font-size:72px}.cover .toc a{font-size:34px}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage"><div class="track">
+<section class="slide cover"><h1>Chemicals Used in Daily Life</h1><ol class="toc"><li><a href="#" data-go="1"><b>02</b>Food Preservation</a></li><li><a href="#" data-go="3"><b>04</b>Traditional Methods of Food Preservation</a></li><li><a href="#" data-go="16"><b>17</b>Modern Methods of Food Preservation</a></li><li><a href="#" data-go="24"><b>25</b>Three Types of Food Preservatives</a></li><li><a href="#" data-go="35"><b>36</b>Fruit Ripening Agents</a></li><li><a href="#" data-go="45"><b>46</b>Effects and Precautions</a></li></ol></section>
+<section class="slide"><h2>Food Preservation</h2><div class="def"><span class="k">Food preservatives</span> are chemical or natural substances added to food items to prevent or delay their spoilage caused by microorganisms (bacteria, fungi, yeast) or chemical changes (oxidation).</div><div class="row"><div class="box"><p><span class="k">Microorganisms</span><br>bacteria, fungi, yeast</p></div><span class="arr">+</span><div class="box"><p><span class="k">Chemical changes</span><br>oxidation</p></div><span class="arr">&#8594;</span><div class="box w"><p><span class="k">Food spoilage</span></p></div></div><span class="page">1 of 2</span></section>
+<section class="slide"><h2>Food Preservation</h2><ul><li>They are used to:</li></ul><div class="grid"><div class="box"><p>Increase the <span class="k">shelf life</span> of food products</p></div><div class="box"><p>Retain the <span class="k">nutritional value, flavor, and texture</span> of food for a longer period</p></div><div class="box"><p>Prevent <span class="k">food poisoning</span> by inhibiting the growth of harmful pathogens</p></div><div class="box"><p>Make <span class="k">seasonal food</span> available throughout the year</p></div></div><span class="page">2 of 2</span></section>
+<section class="slide"><h2>Traditional Methods of Food Preservation</h2><ul><li>They use <span class="k">natural factors</span> such as sunlight, air, salt, smoke or low temperatures to slow down or prevent food from spoiling.</li><li>These methods are usually <span class="k">easy and low in cost</span>.</li><li>They are based on <span class="k">local knowledge</span> passed down from one generation to the next.</li></ul></section>
+<section class="slide"><div class="eye">Traditional Methods of Food Preservation</div><h2>Sun Drying</h2><ul><li>Food is spread under <span class="k">direct sunlight</span>.</li></ul><div class="row"><div class="box"><p>Sunlight</p></div><span class="arr">&#8594;</span><div class="box"><p><span class="k">Removes water</span></p></div><span class="arr">&#8594;</span><div class="box w"><p>Difficult for <span class="k">bacteria</span> to grow</p></div></div><ul><li>Common foods: <span class="k">dried meat, dried chillies</span> and other vegetables.</li></ul><span class="page">1 of 2</span></section>
+<section class="slide"><div class="eye">Traditional Methods of Food Preservation</div><h2>Sun Drying</h2><ul><li><span class="k">Example:</span> In Nepal, tomatoes are often cut and sun-dried to make <span class="k">dried tomatoes</span>.</li><li>They can be stored for months and used in cooking even when fresh tomatoes are not available.</li></ul><span class="page">2 of 2</span></section>
+<section class="slide"><div class="eye">Traditional Methods of Food Preservation</div><h2>Salting</h2><ul><li><span class="k">Salt</span> is added to food.</li></ul><div class="row"><div class="box"><p>Add salt</p></div><span class="arr">&#8594;</span><div class="box"><p><span class="k">Removes water</span> from food</p></div><span class="arr">&#8594;</span><div class="box w"><p>Bacteria and other microbes <span class="k">cannot easily survive</span></p></div></div><ul><li>Common foods: fish, meat, and <span class="k">traditional pickles</span> that can last for many months.</li></ul><span class="page">1 of 2</span></section>
+<section class="slide"><div class="eye">Traditional Methods of Food Preservation</div><h2>Salting</h2><ul><li><span class="k">Example:</span> In the <span class="k">Terai</span> regions of Nepal, fishermen usually preserve the fish they catch using salt.</li><li>Meat is also salted before being dried to make <span class="k">sukuti</span>.</li></ul><span class="page">2 of 2</span></section>
+<section class="slide"><div class="eye">Traditional Methods of Food Preservation</div><h2>Sugaring</h2><ul><li><span class="k">Sugar</span> is added to fruits.</li></ul><div class="row"><div class="box"><p>Add sugar</p></div><span class="arr">&#8594;</span><div class="box"><p><span class="k">Absorbs water</span></p></div><span class="arr">&#8594;</span><div class="box w"><p>Bacteria and other microbes <span class="k">cannot grow</span></p></div></div><ul><li>Common foods: <span class="k">jams, jellies</span> and sweet chutneys.</li></ul><span class="page">1 of 2</span></section>
+<section class="slide"><div class="eye">Traditional Methods of Food Preservation</div><h2>Sugaring</h2><ul><li><span class="k">Example:</span> Fruits like <span class="k">lapsi, amala, mangoes</span> and strawberries are used to make jams and sweet chutneys.</li><li>These can be stored for <span class="k">many months</span> when properly kept.</li></ul><span class="page">2 of 2</span></section>
+<section class="slide"><div class="eye">Traditional Methods of Food Preservation</div><h2>Smoking</h2><ul><li>Meat or fish is hung over a <span class="k">smoky fire</span>.</li><li>The smoke <span class="k">kills bacteria</span> and <span class="k">removes moisture</span>, which helps preserve the food.</li><li>It also adds a distinctive <span class="k">smoky flavour</span>.</li><li>Common foods: meat and fish.</li></ul><span class="page">1 of 2</span></section>
+<section class="slide"><div class="eye">Traditional Methods of Food Preservation</div><h2>Smoking</h2><ul><li><span class="k">Example:</span> In the <span class="k">mountainous regions</span> of Nepal, yak meat and fish are often smoked.</li><li>They are stored for use during <span class="k">winter</span>, when fresh food is scarce.</li></ul><span class="page">2 of 2</span></section>
+<section class="slide"><div class="eye">Traditional Methods of Food Preservation</div><h2>Fermentation</h2><div class="row"><div class="box"><p><span class="k">Helpful bacteria</span> act on food</p></div><span class="arr">&#8594;</span><div class="box"><p>They produce <span class="k">acids</span></p></div><span class="arr">&#8594;</span><div class="box w"><p>Harmful microbes <span class="k">cannot grow</span></p></div></div><ul><li>Foods preserved: <span class="k">vegetables</span> and <span class="k">dairy products</span>.</li></ul><span class="page">1 of 2</span></section>
+<section class="slide"><div class="eye">Traditional Methods of Food Preservation</div><h2>Fermentation</h2><ul><li><span class="k">Example:</span> In Nepal, these are made through fermentation and can be stored for many months:</li></ul><div class="grid"><div class="box"><p><span class="k">Gundruk</span><br>fermented leafy greens</p></div><div class="box"><p><span class="k">Sinki</span><br>fermented radish</p></div><div class="box"><p><span class="k">Yoghurt</span></p></div></div><span class="page">2 of 2</span></section>
+<section class="slide"><div class="eye">Traditional Methods of Food Preservation</div><h2>Oil and Vinegar Preservation</h2><ul><li><span class="k">Oil or vinegar</span> is used to protect food.</li><li>They form a <span class="k">barrier against air and bacteria</span>, which slows spoilage.</li><li>Common foods: <span class="k">pickles</span>.</li></ul><span class="page">1 of 2</span></section>
+<section class="slide"><div class="eye">Traditional Methods of Food Preservation</div><h2>Oil and Vinegar Preservation</h2><ul><li><span class="k">Example:</span> <span class="k">Mango achaar, lime pickle</span> and mixed vegetable pickles remain edible for months.</li><li>They are stored in <span class="k">sealed jars</span>, with oil and vinegar used in their preparation.</li></ul><span class="page">2 of 2</span></section>
+<section class="slide"><h2>Modern Methods of Food Preservation</h2><ul><li>As science and technology advanced, <span class="k">new preservation techniques</span> were developed.</li><li>They make food last even longer and remain safe during <span class="k">transport and storage</span>.</li><li>They are now common in <span class="k">homes, shops and food industries</span> worldwide.</li></ul></section>
+<section class="slide"><div class="eye">Modern Methods of Food Preservation</div><h2>Refrigeration and Freezing</h2><div class="grid"><div class="box"><p><span class="k">Cooling</span> food slows down the activity of microorganisms</p></div><div class="box"><p><span class="k">Freezing</span> almost stops their growth completely</p></div></div><ul><li>This helps food <span class="k">stay fresh</span> for a longer time.</li></ul><span class="page">1 of 2</span></section>
+<section class="slide"><div class="eye">Modern Methods of Food Preservation</div><h2>Refrigeration and Freezing</h2><ul><li><span class="k">Example:</span> A <span class="k">refrigerator</span> keeps vegetables fresh for several days and milk safe to drink.</li><li>Frozen vegetables, ice cream and meat from supermarkets can last for many months in a <span class="k">freezer</span>.</li></ul><span class="page">2 of 2</span></section>
+<section class="slide"><div class="eye">Modern Methods of Food Preservation</div><h2>Canning and Bottling</h2><div class="row"><div class="box"><p>Seal food in <span class="k">airtight containers</span></p></div><span class="arr">&#8594;</span><div class="box"><p><span class="k">Heat</span> to kill microorganisms</p></div><span class="arr">&#8594;</span><div class="box w"><p>Seal <span class="k">stops new microbes</span> entering</p></div></div><ul><li><span class="k">Example:</span> Canned beans, fruit juices and tinned fish commonly found in Nepali shops.</li></ul></section>
+<section class="slide"><div class="eye">Modern Methods of Food Preservation</div><h2>Pasteurisation</h2><div class="row"><div class="box"><p><span class="k">Heat</span> liquid to a specific temperature for a short time</p></div><span class="arr">&#8594;</span><div class="box"><p>Quickly <span class="k">cool</span></p></div><span class="arr">&#8594;</span><div class="box w"><p><span class="k">Harmful bacteria</span> are killed</p></div></div><ul><li>Taste and nutrients are <span class="k">not greatly changed</span>.</li><li><span class="k">Example:</span> Most packaged milk and fruit juices sold in stores.</li></ul></section>
+<section class="slide"><div class="eye">Modern Methods of Food Preservation</div><h2>Dehydration</h2><ul><li>Modern machines <span class="k">remove moisture</span> from food faster and more evenly than sun drying.</li><li>This extends the food's <span class="k">shelf life</span> considerably.</li><li><span class="k">Example:</span> Instant noodles, fruits, soup mixes, dried herbs and powdered drinks (industrial dehydration).</li></ul></section>
+<section class="slide"><div class="eye">Modern Methods of Food Preservation</div><h2>Use of Preservatives</h2><div class="def"><span class="k">Preservatives</span> are substances that slow down or stop the growth of microorganisms.</div><ul><li>They keep food <span class="k">safe, nutritious and fresh</span> for longer periods.</li><li><span class="k">Natural or chemical</span> preservatives are added to prevent the growth of microbes and delay spoilage.</li></ul><span class="page">1 of 2</span></section>
+<section class="slide"><div class="eye">Modern Methods of Food Preservation</div><h2>Use of Preservatives</h2><ul><li><span class="k">Example:</span></li></ul><div class="grid"><div class="box"><p><span class="k">Chemical</span><br>Sodium benzoate keeps soft drinks fresh</p></div><div class="box"><p><span class="k">Natural</span><br>Salt or vinegar preserve pickles</p></div></div><span class="page">2 of 2</span></section>
+<section class="slide"><h2>Three Types of Food Preservatives</h2><div class="row"><div class="box"><p><span class="k">Natural</span><br>or First class preservatives</p></div><div class="box"><p><span class="k">Chemical</span><br>or Second class preservatives</p></div><div class="box"><p><span class="k">Fruit ripening agents</span></p></div></div></section>
+<section class="slide"><div class="eye">Three Types of Food Preservatives</div><h2>Natural or First Class Preservatives</h2><div class="def"><span class="k">Natural or First class preservatives</span>: Preservatives from natural sources that can be used in the amount needed, e.g. sugar, salt, vinegar, honey, spices and edible oil.</div><span class="page">1 of 4</span></section>
+<section class="slide"><div class="eye">Three Types of Food Preservatives</div><h2>Natural or First Class Preservatives</h2><ul><li><span class="k">Sugar:</span> absorbs moisture which bacteria and fungi need to grow. Used in jams, jellies and sweets.</li><li><span class="k">Salt:</span> draws out water from food and creates an environment where microbes cannot survive. Used in pickles, cured meats, dried fish.</li></ul><span class="page">2 of 4</span></section>
+<section class="slide"><div class="eye">Three Types of Food Preservatives</div><h2>Natural or First Class Preservatives</h2><ul><li><span class="k">Vinegar:</span> gives pickles their tangy (तिखो आमिलो) taste.</li><li>Its <span class="k">high acidity</span> makes it difficult for bacteria to grow, so vegetables soaked in vinegar can be stored for months.</li><li><span class="k">Honey:</span> its natural <span class="k">antibacterial property</span> keeps fruits and baked goods fresh longer.</li></ul><span class="page">3 of 4</span></section>
+<section class="slide"><div class="eye">Three Types of Food Preservatives</div><h2>Natural or First Class Preservatives</h2><ul><li><span class="k">Spices</span> (cloves: ल्वाङ, cinnamon: दालचिनी) contain natural compounds that <span class="k">kill bacteria</span>, so they are often used in pickles and meat dishes.</li><li><span class="k">Edible oils:</span> in pickles, oil forms a <span class="k">protective layer</span> on top that blocks air and keeps microbes from the food. This keeps the pickle fresh longer.</li></ul><span class="page">4 of 4</span></section>
+<section class="slide"><div class="eye">Three Types of Food Preservatives</div><h2>Chemical or Second Class Preservatives</h2><div class="def"><span class="k">Chemical or Second class preservatives</span>: Preservatives obtained by chemical methods that can be used only in a limited amount, e.g. sodium or potassium nitrate, benzoic acid and its salts, sulphur dioxide.</div><ul><li><span class="k">More than one type</span> of second class preservative should not be used in any food.</li></ul><span class="page">1 of 3</span></section>
+<section class="slide"><div class="eye">Three Types of Food Preservatives</div><h2>Chemical or Second Class Preservatives</h2><ul><li>Used in foods that need to stay fresh for <span class="k">very long periods</span>, like packaged snacks, soft drinks and processed meats.</li><li>They must be used in <span class="k">limited and controlled amounts</span>, because too much can cause health problems.</li></ul><span class="page">2 of 3</span></section>
+<section class="slide"><div class="eye">Three Types of Food Preservatives</div><h2>Chemical or Second Class Preservatives</h2><ul><li>Manufacturers should <span class="k">never mix</span> different types of second-class preservatives in one product.</li><li>Each preservative must be <span class="k">carefully measured</span> to ensure it is safe for consumption.</li><li><span class="k">Overuse</span> can lead to allergic reactions, breathing problems or other health issues.</li></ul><span class="page">3 of 3</span></section>
+<section class="slide"><div class="eye">Chemical or Second Class Preservatives</div><h2>Sodium Nitrate and Potassium Nitrate</h2><ul><li>They prevent <span class="k">dangerous bacteria</span>, like those causing <span class="k">botulism</span> (a serious illness), from growing.</li><li>Used in <span class="k">cured meats</span> like sausages, bacon and ham.</li></ul></section>
+<section class="slide"><div class="eye">Chemical or Second Class Preservatives</div><h2>Benzoic Acid and Its Salts</h2><ul><li>They stop <span class="k">yeast and mould</span> from growing.</li><li>This is why soft drinks or fruit juice <span class="k">stay fresh</span> even after opening for a few days.</li></ul></section>
+<section class="slide"><div class="eye">Chemical or Second Class Preservatives</div><h2>Sulphur Dioxide</h2><ul><li>Dried fruits like apricots and raisins (किशमिश) often look <span class="k">bright and appealing</span>.</li><li>Sulphur dioxide prevents them from <span class="k">turning brown</span> and also stops spoilage.</li><li>It is also used in <span class="k">fruit juices and wine</span>.</li></ul></section>
+<section class="slide"><div class="eye">Three Types of Food Preservatives</div><h2>Fruit Ripening Agents</h2><div class="def"><span class="k">Ripening</span> is a natural process that makes fruits softer, sweeter, and more colourful.</div><ul><li>Fruits do <span class="k">not always ripen at the same speed</span>.</li><li>Some, like <span class="k">mango, avocado and banana</span>, often need help to ripen evenly after being picked.</li></ul><span class="page">1 of 2</span></section>
+<section class="slide"><div class="eye">Three Types of Food Preservatives</div><h2>Fruit Ripening Agents</h2><div class="def"><span class="k">Ripening agents</span> are substances or methods used to speed up the natural ripening process of fruits.</div><ul><li>They can be <span class="k">natural or artificial</span>.</li><li>Their main function is to trigger the release of <span class="k">ethylene gas</span>, a natural plant hormone that controls fruit ripening.</li></ul><span class="page">2 of 2</span></section>
+<section class="slide"><div class="eye">Fruit Ripening Agents</div><h2>Natural Fruit Ripening Agents</h2><ul><li><span class="k">Wrapping in sacks:</span> fruits or vegetables are kept in a warm, enclosed space that traps the <span class="k">ethylene (ethene) gas</span> they release.</li><li>They ripen faster without affecting taste or safety.</li><li><span class="k">Asuro (Malabar nut) leaves</span> produce ethylene naturally and help fruits ripen more evenly.</li></ul><span class="page">1 of 2</span></section>
+<section class="slide"><div class="eye">Fruit Ripening Agents</div><h2>Natural Fruit Ripening Agents</h2><ul><li>Asuro leaves also have <span class="k">insect-repellent and antifungal</span> properties that keep fruits safe while they ripen.</li><li><span class="k">Burying in soil:</span> steady temperature and moisture allow gradual, uniform ripening.</li><li><span class="k">Burying in rice grains:</span> rice traps ethylene released by mangoes or avocados, softening them evenly and enhancing flavour.</li></ul><span class="page">2 of 2</span></section>
+<section class="slide"><div class="eye">Fruit Ripening Agents</div><h2>Artificial Ripening Agents</h2><ul><li>Ripening is often speeded up using artificial agents to meet <span class="k">market demand</span> for fresh produce all year.</li><li>Common in <span class="k">commercial markets</span> and large-scale fruit distribution.</li><li>Most commonly used: <span class="k">ethylene gas</span> and <span class="k">ethephon</span>.</li></ul><span class="page">1 of 6</span></section>
+<section class="slide"><div class="eye">Fruit Ripening Agents</div><h2>Artificial Ripening Agents</h2><ul><li><span class="k">Ethylene</span> is a natural plant hormone that promotes ripening.</li><li>In controlled amounts in <span class="k">ripening chambers</span>, it helps bananas, mangoes and tomatoes ripen uniformly.</li><li><span class="k">Ethephon</span> is a liquid that releases ethylene gas when applied to fruits: the same effect in a more convenient form.</li></ul><span class="page">2 of 6</span></section>
+<section class="slide"><div class="eye">Fruit Ripening Agents</div><h2>Artificial Ripening Agents</h2><ul><li>These methods <span class="k">mimic natural ripening</span> and are considered safe when regulated properly.</li><li>Some traders use <span class="k">calcium carbide</span>, a harmful chemical, because it is cheaper and works quickly.</li></ul><span class="page">3 of 6</span></section>
+<section class="slide"><div class="eye">Fruit Ripening Agents</div><h2>Artificial Ripening Agents</h2><div class="row"><div class="box"><p><span class="k">Calcium carbide</span></p></div><span class="arr">&#8594;</span><div class="box"><p>Contacts <span class="k">moisture</span></p></div><span class="arr">&#8594;</span><div class="box w"><p><span class="k">Acetylene gas</span><br>acts like ethylene but is toxic</p></div></div><ul><li>It can leave residues of <span class="k">arsenic and phosphorus</span>.</li><li>May cause <span class="k">headaches, nausea</span> and long-term damage to organs.</li></ul><span class="page">4 of 6</span></section>
+<section class="slide"><div class="eye">Fruit Ripening Agents</div><h2>Artificial Ripening Agents</h2><ul><li>Ripening fruit with calcium carbide is <span class="k">banned in Nepal</span>, to protect consumers.</li><li>Food safety authorities recommend safer <span class="k">ethylene- or ethephon-based</span> systems.</li><li>These help fruits ripen evenly, keeping natural taste, colour and nutritional value.</li></ul><span class="page">5 of 6</span></section>
+<section class="slide"><div class="eye">Fruit Ripening Agents</div><h2>Artificial Ripening Agents</h2><ul><li>Artificial ripening can be <span class="k">safe and effective</span> when done properly.</li><li>Use only <span class="k">approved substances</span> and control the process carefully.</li><li>Harmful chemicals can make fruits look ripe outside, but <span class="k">reduce taste and quality</span>.</li></ul><span class="page">6 of 6</span></section>
+<section class="slide"><h2>Effects and Precautions</h2><ul><li>Preservatives are helpful, but must be used in <span class="k">safe amounts</span>.</li><li>When misused or overused, they can cause problems for both <span class="k">health and the environment</span>.</li></ul><span class="page">1 of 2</span></section>
+<section class="slide"><h2>Effects and Precautions</h2><ul><li><span class="k">Health risks:</span> excessive use of chemical preservatives may lead to allergic reactions, breathing problems or long-term health effects.</li><li><span class="k">Nutrient loss:</span> some preservatives, in high quantities, may reduce natural vitamins in food.</li><li><span class="k">Environmental concerns:</span> improper disposal of industrial preservatives can pollute soil and water.</li></ul><span class="page">2 of 2</span></section>
+</div></div></div>
+<nav><button id="back">&#8249; Prev</button><span class="dots"></span><span id="count"></span><button id="next">Next &#8250;</button><button id="full">Full screen</button></nav>
+<script>
+(function(){
+  function $(s){return document.querySelector(s)}
+  var track=$('.track'),n=track.children.length,i=0,x=null,dots=$('.dots');
+  for(var d=0;d<n;d++)dots.appendChild(document.createElement('i'));
+  function fit(){
+    var v=$('#vp'),s=Math.min(v.clientWidth/1280,v.clientHeight/720),t=$('#stage');
+    t.style.transform='scale('+s+')';
+    t.style.left=(v.clientWidth-1280*s)/2+'px';
+    t.style.top=(v.clientHeight-720*s)/2+'px';
+  }
+  function go(k){
+    k=Math.max(0,Math.min(k,n-1));
+    track.parentNode.classList.toggle('back',k<i);
+    i=k;
+    [].forEach.call(track.children,function(e,j){e.classList.toggle('on',j===i)});
+    [].forEach.call(dots.children,function(e,j){e.className=j===i?'on':''});
+    $('#count').textContent=(i+1)+' / '+n;
+    $('#back').disabled=i===0;
+    $('#next').disabled=i===n-1;
+  }
+  $('#back').onclick=function(){go(i-1)};
+  $('#next').onclick=function(){go(i+1)};
+  [].forEach.call(document.querySelectorAll('[data-go]'),function(a){a.onclick=function(e){e.preventDefault();go(+a.dataset.go)}});
+  $('#full').onclick=function(){
+    if(document.fullscreenElement)document.exitFullscreen();
+    else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();
+  };
+  addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(i+1)}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1)}
+  });
+  addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){
+    if(x===null)return;
+    var m=e.changedTouches[0].clientX-x;x=null;
+    if(Math.abs(m)>60)go(i+(m<0?1:-1));
+  });
+  addEventListener('resize',fit);
+  fit();go(0);
+})();
+</script>
+</body>
+</html>
